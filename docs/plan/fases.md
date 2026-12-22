@@ -53,6 +53,8 @@ Estimación en semanas — 2–3
 
 Autorizada por el propietario el 2026-12-22. Consultar [evidencias, demo y pendientes](cierre-fase-03.md). Detenerse antes de Fase 4.
 
+El cambio autorizado de arquitectura se verifica en [la migración Next.js](migracion-nextjs.md). La continuidad de las funciones privadas sobre .NET se evalúa por separado del reemplazo de la API.
+
 Estimación en semanas — 2–3
 
 - [ ] FUN-02 · Validar ajustes por módulo y denegar una acción sin permiso o cobertura en ruta directa y API. Repetir al incorporar cada módulo

@@ -1,5 +1,7 @@
 # Fase 3 · Configuración empresarial
 
+El cambio de arquitectura posterior al cierre técnico se documenta en el [informe de migración Next.js](migracion-nextjs.md). La validación del portal y la continuidad de .NET son hitos separados del corte de la API privada.
+
 Autorizada el 2026-12-22 por el propietario conforme a la arquitectura 1.3. Rama `feature/phase-3-business-configuration` basada en `61e3c30`, que integra Fase 2. [CI de main completado correctamente](https://github.com/patrickmp201/Barberia/actions/runs/50982032875).
 
 ## Entrega

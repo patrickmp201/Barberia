@@ -26,6 +26,8 @@ Para seguridad usar [acceso HTTPS](https://localhost:8443) con el certificado lo
 
 Para mostrar el panel empresarial con trabajadores, servicios y productos ficticios, seguir la [demostración de Fase 3](docs/plan/cierre-fase-03.md#demostración-local). Los volúmenes previos a Fase 3 requieren [aplicar 030](docs/plan/cierre-fase-03.md#compatibilidad-y-operación).
 
+La rama de migración incorpora el [portal y panel Next.js](docs/plan/migracion-nextjs.md#arranque-aislado) en un proyecto Compose aparte. El servicio .NET continúa atendiendo la API privada.
+
 Abrir [estado local](http://127.0.0.1:8080). Caddy sirve el frontend compilado y dirige /api al backend por red interna. El puerto HTTP se enlaza exclusivamente a la interfaz local. Reintentar la consulta si la API está arrancando. El perfil opcional mail añade Mailpit en 127.0.0.1:8025. Detener con `docker compose --profile mail down` para conservar el volumen. No añadir -v.
 
 ## Alternativa Windows sin Docker para diagnóstico de fase 1

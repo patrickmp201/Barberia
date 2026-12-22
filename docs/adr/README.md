@@ -34,6 +34,10 @@ Las condiciones comerciales, precios, comisiones, retención y estimaciones sigu
 
 La [matriz de impacto del ADR-015](impacto-015.md) registra la revisión 1.3 y los criterios pendientes de comprobación.
 
+## Migración de Fase 3
+
+El propietario autorizó el 2026-12-22 cambiar frontend y backend a Next.js con TypeScript y PostgreSQL 18, adoptar la dirección visual de Alex y migrar Fase 3 con preservación de .NET hasta verificar el reemplazo. Sin publicación, gastos ni Fase 4. [ADR-017](ADR-017.md).
+
 ## Procedimiento
 
 El 2026-12-22, el propietario autorizó la Fase 3 según arquitectura 1.3 y ADR-001 a ADR-015. Alcance aprobado NEG, INV-01, SAA-10, FUN-02 y FUN-07, con configuración empresarial, datos ficticios, pruebas y commits en rama feature. La Fase 4, el merge a main y los despliegues externos requieren autorización adicional.

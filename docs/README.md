@@ -1,6 +1,8 @@
 # Plataforma SaaS de gestión de negocios de servicios
 
-**Arquitectura 1.3 aprobada · Fase 3 · Configuración empresarial**
+**Fase 3 · Configuración empresarial y transición a Next.js**
+
+El [ADR-017](adr/ADR-017.md) adapta la arquitectura 1.3 a Next.js y PostgreSQL 18 preservando .NET durante la transición. Consultar [migración, demo y evidencias](plan/migracion-nextjs.md).
 
 El primer objetivo es demostrar a una barbería una jornada completa, desde la reserva web o llegada espontánea hasta el cobro y cierre de caja. La extensión prevista incluye peluquerías, spas y centros estéticos. El propietario aprobó técnicamente los 15 ADR y el alcance P0 el 2026-12-21. El propietario cerró la Fase 1 y autorizó la Fase 2. Consultar [ejecución local](../README.md) y [registro de aprobación](adr/README.md).
 

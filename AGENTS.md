@@ -4,7 +4,7 @@ Aplican a todo el repositorio. Leer [la propuesta](docs/README.md), los ADR rele
 
 ## Estado y autoridad
 
-Fase 3 · Configuración empresarial. El 2026-12-22 el propietario autorizó explícitamente el alcance de Fase 3 según arquitectura 1.3 y ADR-001 a ADR-015. Detenerse antes de la Fase 4 hasta autorización expresa. Sin publicación, contratación, datos reales ni reinicios automáticos. Objetivo S/ 0. Mantener configurables y pendientes de validación las condiciones comerciales, precios, comisiones, retención y estimaciones. Registrar futuras aprobaciones con alcance, fecha y responsable en el [registro](docs/adr/README.md).
+Fase 3 · Configuración empresarial. El 2026-12-22 el propietario autorizó explícitamente la Fase 3 y el cambio a Next.js con TypeScript y PostgreSQL 18 según [ADR-017](docs/adr/ADR-017.md). Conservar .NET hasta verificar el reemplazo. Detenerse antes de la Fase 4 hasta autorización expresa. Sin publicación, contratación, datos reales ni reinicios automáticos. Objetivo S/ 0. Mantener configurables y pendientes de validación las condiciones comerciales, precios, comisiones, retención y estimaciones. Registrar futuras aprobaciones con alcance, fecha y responsable en el [registro](docs/adr/README.md).
 
 ### Autonomía de la Fase 3
 

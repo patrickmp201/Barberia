@@ -13,6 +13,10 @@ INV-01 pertenece al catálogo de productos de la fase 3 y precede a la publicaci
 
 Consultar [Fase 3](cierre-fase-03.md) para el alcance implementado de NEG, INV-01, SAA-10, FUN-02 y FUN-07 y para las comprobaciones pendientes de CI.
 
+- [ ] FID-01 · Propuesta pendiente de autorización · Registrar puntos y canjes reversibles tras ventas confirmadas, con membresía opcional y reglas versionadas. Depende de ventas y reversiones de Fase 6, consentimiento, aislamiento por negocio y ADR-015. Aceptación prevista: venta duplicada no duplica puntos, anulación compensa el movimiento, canje concurrente no deja saldo negativo y ningún negocio lee ni canjea puntos de otro.
+
+Catálogo previsto sin activación hasta su fase autorizada: `sales`, `stock`, `loyalty`, `reports`, `digital-payments` y `sunat`. Las claves de ejecución actuales se conservan; el portal publica productos existentes bajo la cobertura del directorio y la configuración explícita del local.
+
 ## Fundamentos
 
 - [x] TEC-01 · P0 · Preparar repositorio y herramientas
