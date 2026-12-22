@@ -2,6 +2,10 @@
 
 xUnit para reglas, cálculos y arquitectura. Testcontainers con PostgreSQL real para persistencia, transacciones, API, RLS y concurrencia. Vitest para frontend. Playwright para recorridos completos. Incorporar pruebas de seguridad, rendimiento bajo carga y recuperación. Registrar entorno, datos ficticios, resultados y desviaciones en cada fase.
 
+## Seguridad de Fase 2
+
+[Suite reproducible](../plan/cierre-fase-02.md) con xUnit para el grafo de funciones y Playwright para la API y el navegador. El script Test-Compose usa PostgreSQL 18 real, dos negocios y tres asignaciones de local, además de Mailpit. Las comprobaciones de fase 1 siguientes son históricas.
+
 ## Evidencias locales de Fase 1 · 2026-12-21
 
 Windows 10 x64, compilación 19045. Git 2.56.1 y WinGet 1.30.320 disponibles. Sin dotnet, Node, npm, Docker ni psql en PATH inicialmente. Herramientas en .tools fuera de Git. SDK .NET 10.0.405, Node 24.24.0, npm 11.21.3, PostgreSQL 18.7 y Compose independiente 5.8.1. Ejecutar desde la raíz según el [README](../../README.md).

@@ -1,12 +1,12 @@
 # Plataforma SaaS de gestión de negocios de servicios
 
-**Arquitectura 1.3 aprobada · Fase 1 · Infraestructura técnica**
+**Arquitectura 1.3 aprobada · Fase 2 · Seguridad y multi-tenant**
 
-El primer objetivo es demostrar a una barbería una jornada completa, desde la reserva web o llegada espontánea hasta el cobro y cierre de caja. La extensión prevista incluye peluquerías, spas y centros estéticos. El propietario aprobó técnicamente los 15 ADR y el alcance P0 el 2026-12-21. Solo se autorizó implementar la Fase 1. Consultar [ejecución local](../README.md) y [registro de aprobación](adr/README.md).
+El primer objetivo es demostrar a una barbería una jornada completa, desde la reserva web o llegada espontánea hasta el cobro y cierre de caja. La extensión prevista incluye peluquerías, spas y centros estéticos. El propietario aprobó técnicamente los 15 ADR y el alcance P0 el 2026-12-21. El propietario cerró la Fase 1 y autorizó la Fase 2. Consultar [ejecución local](../README.md) y [registro de aprobación](adr/README.md).
 
 ### Estado de verificación
 
-Fase 1 verificada localmente en Windows y Docker desde un checkout limpio. Los seis [criterios de aceptación](plan/fases.md) se cumplen. Fase 2 sin autorización.
+Fase 1 verificada localmente en Windows y Docker desde un checkout limpio. Los seis [criterios de aceptación](plan/fases.md) se cumplen. Consultar [cierre técnico de Fase 2](plan/cierre-fase-02.md). La Fase 3 sigue sin autorización.
 
 ## MVP integral aprobado · P0
 
@@ -63,7 +63,7 @@ Las casillas marcadas indican aprobación de alcance, sin implicar implementaci�
 - [x] Alcance P0 y sistema de diseño 1.3.
 - [ ] Validar estimaciones y calendario.
 - [ ] Composición de planes, descuentos, adicionales, condiciones y retención.
-- [x] Aprobación técnica de los 15 ADR y autorización de la Fase 1.
+- [x] Aprobación técnica de los 15 ADR, cierre de Fase 1 y autorización de Fase 2.
 - [ ] Autorizar la Fase 2 tras revisar evidencias.
 - [ ] Evaluar por separado publicación, proveedores, gastos y uso de datos reales antes del piloto.
 

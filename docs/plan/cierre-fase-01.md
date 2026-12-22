@@ -68,4 +68,4 @@ La restauración de CI activa NuGetAuditMode=all y trata las advertencias como e
 - Solo datos ficticios y HTTP en loopback. Antes de una demo externa validar HTTPS, separación de credenciales y volúmenes y obtener autorización.
 - Las etiquetas de imágenes pueden cambiar. La auditoría de paquetes no cubre las imágenes.
 - Los clones y registros de .local quedan fuera de Git. Revisar espacio antes de nuevas pruebas.
-- La [aprobación técnica](../adr/README.md) se limita a la Fase 1. La Fase 2 requiere autorización expresa.
+- El propietario aprobó posteriormente el cierre y el inicio de Fase 2 en el [registro](../adr/README.md).

@@ -4,11 +4,11 @@ Aplican a todo el repositorio. Leer [la propuesta](docs/README.md), los ADR rele
 
 ## Estado y autoridad
 
-Fase 1 · Infraestructura técnica. El 2026-12-21 el propietario aprobó la arquitectura 1.3, ADR-001 a ADR-015 y el alcance P0. Autorizó exclusivamente TEC-01 a TEC-09, con monorepositorio, API, frontend, PostgreSQL, Compose, pruebas y CI localmente configurada. Detenerse antes de la Fase 2 hasta autorización expresa. Sin publicación, contratación, datos reales ni reinicios automáticos. Objetivo S/ 0. Mantener configurables y pendientes de validación las condiciones comerciales, precios, comisiones, retención y estimaciones. Registrar futuras aprobaciones con alcance, fecha y responsable en el [registro](docs/adr/README.md).
+Fase 2 · Seguridad y multi-tenant. El 2026-12-21 el propietario aprobó el cierre de TEC-01 a TEC-09 y autorizó AUT-01 a AUT-08 y FUN-01 según arquitectura 1.3 y ADR-001 a ADR-015. Detenerse antes de la Fase 3 hasta autorización expresa. Sin publicación, contratación, datos reales ni reinicios automáticos. Objetivo S/ 0. Mantener configurables y pendientes de validación las condiciones comerciales, precios, comisiones, retención y estimaciones. Registrar futuras aprobaciones con alcance, fecha y responsable en el [registro](docs/adr/README.md).
 
-### Autonomía de la Fase 1
+### Autonomía de la Fase 2
 
-El 2026-12-21 el propietario autorizó la ejecución autónoma de las tareas de esta fase. Crear y modificar archivos, instalar dependencias del proyecto, ejecutar comandos, compilar, probar y levantar contenedores locales sin solicitar confirmación rutinaria. Pedir autorización previa para cambios administrativos en Windows, operaciones destructivas, gastos, despliegues externos o modificaciones significativas de arquitectura. Esta autorización no amplía el alcance a la Fase 2 ni permite reiniciar el equipo automáticamente.
+El 2026-12-21 el propietario autorizó la ejecución autónoma de las tareas de esta fase. Crear y modificar archivos, instalar dependencias del proyecto, ejecutar comandos, compilar, probar y levantar contenedores locales sin solicitar confirmación rutinaria. Pedir autorización previa para cambios administrativos en Windows, operaciones destructivas, gastos, despliegues externos o modificaciones significativas de arquitectura. Esta autorización no amplía el alcance a la Fase 3 ni permite reiniciar el equipo automáticamente.
 
 ## Procedimiento de trabajo
 

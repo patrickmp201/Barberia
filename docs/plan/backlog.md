@@ -1,6 +1,6 @@
 # Backlog priorizado
 
-Solo TEC está autorizado. Las marcas reflejan trabajo local verificado según las [evidencias de fase](fases.md). P0 cubre el MVP, P1 el piloto y comercialización, P2 el crecimiento y P3 la expansión tributaria. Marcar completados con referencia a evidencia en [fases](fases.md). Los prefijos conservan la numeración original. CRM y POS corresponden a la épica 6, CAJ y REP a la 7.
+Autorizados TEC, AUT y FUN-01. Ver [cierre de seguridad](cierre-fase-02.md). Las marcas reflejan trabajo local verificado según las [evidencias de fase](fases.md). P0 cubre el MVP, P1 el piloto y comercialización, P2 el crecimiento y P3 la expansión tributaria. Marcar completados con referencia a evidencia en [fases](fases.md). Los prefijos conservan la numeración original. CRM y POS corresponden a la épica 6, CAJ y REP a la 7.
 
 | Prioridad | Historias | Entrega propuesta |
 |---|---:|---|
@@ -25,14 +25,14 @@ INV-01 pertenece al catálogo de productos de la fase 3 y precede a la publicaci
 
 ## Identidad y aislamiento
 
-- [ ] AUT-01 · P0 · Iniciar y cerrar sesión
-- [ ] AUT-02 · P0 · Recuperar contraseña
-- [ ] AUT-03 · P0 · Gestionar membresías
-- [ ] AUT-04 · P0 · Roles y permisos
-- [ ] AUT-05 · P0 · Resolver tenant activo
-- [ ] AUT-06 · P0 · Implementar RLS
-- [ ] AUT-07 · P0 · Validar acceso a sucursales
-- [ ] AUT-08 · P0 · Probar aislamiento entre negocios
+- [x] AUT-01 · P0 · Iniciar y cerrar sesión
+- [x] AUT-02 · P0 · Recuperar contraseña
+- [x] AUT-03 · P0 · Gestionar membresías
+- [x] AUT-04 · P0 · Roles y permisos
+- [x] AUT-05 · P0 · Resolver tenant activo
+- [x] AUT-06 · P0 · Implementar RLS
+- [x] AUT-07 · P0 · Validar acceso a sucursales
+- [x] AUT-08 · P0 · Probar aislamiento entre negocios
 
 ## Configuración empresarial
 
@@ -115,7 +115,7 @@ INV-01 pertenece al catálogo de productos de la fase 3 y precede a la publicaci
 
 ## Funcionalidades por ámbito · [ADR-015](../adr/ADR-015.md)
 
-- [ ] FUN-01 · P0 · Resolver catálogo, dependencias y derechos por negocio y local con aislamiento y auditoría
+- [x] FUN-01 · P0 · Resolver catálogo, dependencias y derechos por negocio y local con aislamiento y auditoría
 - [ ] FUN-02 · P0 · Validar configuración independiente y aplicar capacidades y permisos en servidor y frontend
 - [ ] FUN-03 · P0 · Probar baja, conservación, reversión y reactivación
 - [ ] FUN-04 · P1 · Aislar, rotar y revocar secretos antes de conectar proveedores
