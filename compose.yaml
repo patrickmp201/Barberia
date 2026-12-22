@@ -48,3 +48,4 @@ networks:
     ipam:
       config:
         - subnet: "${TRUSTED_PROXY_SUBNET:-172.30.250.0/28}"
+          ip_range: "${TRUSTED_PROXY_DYNAMIC_RANGE:-172.30.250.8/29}"
