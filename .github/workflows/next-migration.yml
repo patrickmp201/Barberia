@@ -1,0 +1,32 @@
+name: Next.js migration
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      BROWSER_CHANNEL: chrome
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Next.js
+        working-directory: apps/landing
+        run: |
+          npm ci
+          npm run lint
+          npm test
+          npm run build
+          npm run typecheck
+      - name: PostgreSQL, HTTPS and browser
+        shell: pwsh
+        run: ./scripts/Start-NextDemo.ps1 -Verify
