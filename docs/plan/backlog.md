@@ -11,6 +11,8 @@ Autorizados TEC, AUT y FUN-01. Ver [cierre de seguridad](cierre-fase-02.md). Las
 
 INV-01 pertenece al catálogo de productos de la fase 3 y precede a la publicación de NEG-09. INV-02 a INV-05 cubren movimientos y alertas en la fase 6.
 
+Consultar [Fase 3](cierre-fase-03.md) para el alcance implementado de NEG, INV-01, SAA-10, FUN-02 y FUN-07 y para las comprobaciones pendientes de CI.
+
 ## Fundamentos
 
 - [x] TEC-01 · P0 · Preparar repositorio y herramientas
@@ -36,16 +38,16 @@ INV-01 pertenece al catálogo de productos de la fase 3 y precede a la publicaci
 
 ## Configuración empresarial
 
-- [ ] NEG-01 · P0 · Registrar negocio
-- [ ] NEG-02 · P0 · Registrar sucursales
-- [ ] NEG-03 · P0 · Configurar horarios
-- [ ] NEG-04 · P0 · Gestionar trabajadores
-- [ ] NEG-05 · P0 · Gestionar servicios
-- [ ] NEG-06 · P0 · Configurar precios y duraciones
-- [ ] NEG-07 · P0 · Configurar comisiones
-- [ ] NEG-08 · P0 · Personalizar página pública
+- [x] NEG-01 · P0 · Registrar negocio con autorización de alta de una sola vez
+- [x] NEG-02 · P0 · Registrar sucursales
+- [x] NEG-03 · P0 · Configurar horarios
+- [x] NEG-04 · P0 · Gestionar trabajadores
+- [x] NEG-05 · P0 · Gestionar servicios
+- [x] NEG-06 · P0 · Configurar precios y duraciones
+- [x] NEG-07 · P0 · Configurar comisiones
+- [x] NEG-08 · P0 · Personalizar página pública
 
-- [ ] NEG-09 · P0 · Publicar catálogo local de productos y servicios con precios, fotos y visibilidad
+- [x] NEG-09 · P0 · Publicar catálogo local de productos y servicios con precios, fotos y visibilidad
 - [ ] NEG-10 · P0 · Aplicar marca, tema y componentes accesibles del [sistema de diseño](../producto/design-system.md)
 
 ## Agenda y reservas
@@ -106,7 +108,7 @@ INV-01 pertenece al catálogo de productos de la fase 3 y precede a la publicaci
 
 ## Inventario
 
-- [ ] INV-01 · P0 · Registrar productos
+- [x] INV-01 · P0 · Registrar productos
 - [ ] INV-02 · P0 · Registrar entradas y salidas
 - [ ] INV-03 · P0 · Descontar existencias por venta
 - [ ] INV-04 · P0 · Alertar sobre stock mínimo
@@ -116,12 +118,12 @@ INV-01 pertenece al catálogo de productos de la fase 3 y precede a la publicaci
 ## Funcionalidades por ámbito · [ADR-015](../adr/ADR-015.md)
 
 - [x] FUN-01 · P0 · Resolver catálogo, dependencias y derechos por negocio y local con aislamiento y auditoría
-- [ ] FUN-02 · P0 · Validar configuración independiente y aplicar capacidades y permisos en servidor y frontend
+- [x] FUN-02 · P0 · Validar configuración independiente y aplicar capacidades y permisos en servidor y frontend
 - [ ] FUN-03 · P0 · Probar baja, conservación, reversión y reactivación
 - [ ] FUN-04 · P1 · Aislar, rotar y revocar secretos antes de conectar proveedores
 - [ ] FUN-05 · P1 · Administrar planes versionados, adicionales, acuerdos y derechos desde el panel SaaS
 - [ ] FUN-06 · P1 · Gestionar revisiones comerciales y previsualizar cambios masivos desde el panel
-- [ ] FUN-07 · P0 · Gestionar catálogo, derechos manuales, ajustes y apagado técnico binario con historial y reversión
+- [x] FUN-07 · P0 · Gestionar catálogo, derechos manuales, ajustes y apagado técnico binario con historial y reversión
 - [ ] FUN-08 · P2 · Desplegar por porcentaje, cohorte y variante con reversión controlada
 
 FUN-01 acompaña AUT-05 a AUT-08 y cubre orígenes provisionales. FUN-02 aplica a cada flujo desde NEG y AGE. FUN-03 verifica POS-05 y se amplía con INV-03. FUN-04 precede a EXT-01 y a cualquier integración real. FUN-05 aporta a SAA-01 a SAA-04 la migración desde el piloto, las versiones y los cargos separados. SAA-07 solo considera cuotas base elegibles. FUN-07 usa SAA-10. FUN-06 amplía ese panel con SAA-09. FUN-08 extiende el control binario. Ver [aceptación por fase](fases.md).
@@ -138,7 +140,7 @@ FUN-01 acompaña AUT-05 a AUT-08 y cubre orígenes provisionales. FUN-02 aplica 
 - [ ] SAA-08 · P1 · Registrar liquidaciones
 - [ ] SAA-09 · P1 · Dashboard de plataforma
 
-- [ ] SAA-10 · P0 · Superadministrar negocios y locales con MFA, alcance explícito y bitácora
+- [x] SAA-10 · P0 · Superadministrar negocios y locales con MFA, alcance explícito y bitácora
 - [ ] SAA-11 · P1 · Versionar precios, descuentos, prueba, gracia, condiciones y comisiones comerciales
 
 ## Crecimiento

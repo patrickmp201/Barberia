@@ -32,4 +32,6 @@ La [matriz de impacto del ADR-015](impacto-015.md) registra la revisión 1.3 y l
 
 ## Procedimiento
 
+El 2026-12-22, el propietario autorizó la Fase 3 según arquitectura 1.3 y ADR-001 a ADR-015. Alcance aprobado NEG, INV-01, SAA-10, FUN-02 y FUN-07, con configuración empresarial, datos ficticios, pruebas y commits en rama feature. La Fase 4, el merge a main y los despliegues externos requieren autorización adicional.
+
 Asignar el siguiente número libre y documentar contexto, alternativas, propuesta, consecuencias y verificación. Tras decisión expresa registrar estado (aceptado o rechazado), fecha, responsable, alcance y referencia a la aprobación. Actualizar este resumen y los documentos afectados. Si cambia una decisión aceptada, crear otro ADR y marcar el previo como sustituido con enlaces recíprocos. Conservar el historial.

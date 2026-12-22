@@ -1,12 +1,12 @@
 # Plataforma SaaS de gestión de negocios de servicios
 
-**Arquitectura 1.3 aprobada · Fase 2 · Seguridad y multi-tenant**
+**Arquitectura 1.3 aprobada · Fase 3 · Configuración empresarial**
 
 El primer objetivo es demostrar a una barbería una jornada completa, desde la reserva web o llegada espontánea hasta el cobro y cierre de caja. La extensión prevista incluye peluquerías, spas y centros estéticos. El propietario aprobó técnicamente los 15 ADR y el alcance P0 el 2026-12-21. El propietario cerró la Fase 1 y autorizó la Fase 2. Consultar [ejecución local](../README.md) y [registro de aprobación](adr/README.md).
 
 ### Estado de verificación
 
-Fase 1 verificada localmente en Windows y Docker desde un checkout limpio. Los seis [criterios de aceptación](plan/fases.md) se cumplen. Consultar [cierre técnico de Fase 2](plan/cierre-fase-02.md). La Fase 3 sigue sin autorización.
+Fase 1 verificada localmente en Windows y Docker. La [Fase 2](plan/cierre-fase-02.md) está integrada en main con CI verde. El propietario autorizó la Fase 3 el 2026-12-22. Consultar los [resultados de Fase 3](plan/cierre-fase-03.md) y los [criterios de aceptación](plan/fases.md).
 
 ## MVP integral aprobado · P0
 

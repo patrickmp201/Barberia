@@ -24,6 +24,8 @@ docker compose ps
 
 Para seguridad usar [acceso HTTPS](https://localhost:8443) con el certificado local de Caddy. La recuperación requiere el perfil mail. Los volúmenes nuevos reciben las migraciones automáticamente. Para un volumen anterior seguir [el procedimiento de migración](docs/plan/cierre-fase-02.md#migración-y-recuperación) antes de iniciar la API. El entorno arranca sin cuentas ni datos empresariales.
 
+Para mostrar el panel empresarial con trabajadores, servicios y productos ficticios, seguir la [demostración de Fase 3](docs/plan/cierre-fase-03.md#demostración-local). Los volúmenes previos a Fase 3 requieren [aplicar 030](docs/plan/cierre-fase-03.md#compatibilidad-y-operación).
+
 Abrir [estado local](http://127.0.0.1:8080). Caddy sirve el frontend compilado y dirige /api al backend por red interna. El puerto HTTP se enlaza exclusivamente a la interfaz local. Reintentar la consulta si la API está arrancando. El perfil opcional mail añade Mailpit en 127.0.0.1:8025. Detener con `docker compose --profile mail down` para conservar el volumen. No añadir -v.
 
 ## Alternativa Windows sin Docker para diagnóstico de fase 1

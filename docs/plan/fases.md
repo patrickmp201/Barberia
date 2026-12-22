@@ -36,7 +36,7 @@ GitHub Actions se validó localmente. El propietario aprobó el cierre y autoriz
 
 ## Fase 2 · Seguridad y multi-tenant
 
-[Verificación local de AUT-01 a AUT-08 y FUN-01](cierre-fase-02.md) del 2026-12-21 y revisión focalizada del 2026-12-22. Pendiente de aceptación del propietario. Detenerse antes de Fase 3.
+[Verificación de AUT-01 a AUT-08 y FUN-01](cierre-fase-02.md), integrada en main en el commit `61e3c30`. [CI de main](https://github.com/patrickmp201/Barberia/actions/runs/50982032875) completado correctamente.
 
 Estimación en semanas — 2–3
 
@@ -50,6 +50,8 @@ Estimación en semanas — 2–3
 - [x] Restringir acciones sensibles por permisos
 
 ## Fase 3 · Configuración empresarial
+
+Autorizada por el propietario el 2026-12-22. Consultar [evidencias, demo y pendientes](cierre-fase-03.md). Detenerse antes de Fase 4.
 
 Estimación en semanas — 2–3
 
