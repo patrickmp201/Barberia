@@ -18,7 +18,7 @@ const email = name => name + '@example.invalid'
 for (const name of ['ana', 'leo', 'sol']) {
   execute(['api', 'dotnet', 'SaaS.Api.dll', '--provision', email(name)], password + '\n')
 }
-for (const file of ['fixtures', 'rls']) sql(readFileSync('tests/Integration/' + file + '.sql'))
+for (const file of ['tenant-integrity', 'fixtures', 'rls']) sql(readFileSync('tests/Integration/' + file + '.sql'))
 
 const client = () => request.newContext({baseURL:'https://localhost:8443/api/security/', ignoreHTTPSErrors:true})
 async function send(api, path, status, data, method = data ? 'POST' : 'GET') {

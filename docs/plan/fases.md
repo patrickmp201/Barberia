@@ -36,7 +36,7 @@ GitHub Actions se validó localmente. El propietario aprobó el cierre y autoriz
 
 ## Fase 2 · Seguridad y multi-tenant
 
-[Verificación local de AUT-01 a AUT-08 y FUN-01](cierre-fase-02.md) del 2026-12-21. Pendiente de aceptación del propietario. Detenerse antes de Fase 3.
+[Verificación local de AUT-01 a AUT-08 y FUN-01](cierre-fase-02.md) del 2026-12-21 y revisión focalizada del 2026-12-22. Pendiente de aceptación del propietario. Detenerse antes de Fase 3.
 
 Estimación en semanas — 2–3
 

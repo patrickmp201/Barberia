@@ -1,3 +1,5 @@
+using System.Data.Common;
+using System.Net;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -32,11 +34,15 @@ app.Use(async (context, next) =>
         route, context.Response.StatusCode, context.TraceIdentifier);
 });
 app.UseExceptionHandler();
-if (app.Configuration.GetValue<bool>("InternalCaddy"))
+if (IPAddress.TryParse(app.Configuration["TrustedProxyAddress"], out var trustedProxy))
 {
     app.Use((context, next) =>
     {
-        if (context.Request.Headers["X-Forwarded-Proto"] == "https") context.Request.Scheme = "https";
+        var peer = context.Connection.RemoteIpAddress;
+        if (peer?.IsIPv4MappedToIPv6 == true) peer = peer.MapToIPv4();
+        var proto = context.Request.Headers["X-Forwarded-Proto"];
+        if (trustedProxy.Equals(peer) && proto.Count == 1 && proto[0] == "https")
+            context.Request.Scheme = "https";
         return next();
     });
 }
@@ -45,7 +51,20 @@ app.MapOpenApi("/api/openapi/{documentName}.json");
 app.MapGet("/api/health/live", () => new Health("ok"));
 app.MapGet("/api/health/ready", async (DbContext database, CancellationToken cancellation) =>
 {
-    var ready = await database.Database.CanConnectAsync(cancellation);
+    var ready = false;
+    try
+    {
+        var connection = database.Database.GetDbConnection();
+        await connection.OpenAsync(cancellation);
+        await using var command = connection.CreateCommand();
+        command.CommandTimeout = 3;
+        command.CommandText = "SELECT EXISTS (SELECT FROM public.security_schema WHERE version = 21)";
+        ready = await command.ExecuteScalarAsync(cancellation) is true;
+    }
+    catch (DbException)
+    {
+        // Connection and schema failures share the same public status.
+    }
     return Results.Json(new Health(ready ? "ok" : "unavailable"), statusCode: ready ? 200 : 503);
 }).Produces<Health>().Produces<Health>(503);
 app.Run();

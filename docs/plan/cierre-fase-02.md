@@ -22,6 +22,14 @@ El [recorrido automatizado](../../src/frontend/security.mjs) terminó con PASS y
 
 Compilación Release sin errores ni advertencias, xUnit 4/4, Vitest 4/4, ESLint, TypeScript y Vite correctos. Auditorías NuGet con transitivas y npm sin vulnerabilidades reportadas en la consulta. actionlint correcto. GitHub Actions remoto sin ejecutar.
 
+## Revisión focalizada del 2026-12-22
+
+- PostgreSQL 18.7 rechazó tenants nulos, tenants inexistentes y sucursales de otro negocio en derechos y eventos. También aceptó un derecho empresarial sin sucursal y generó su evento de auditoría. [Pruebas SQL](../../tests/Integration/tenant-integrity.sql).
+- La prueba nativa conectó la misma API a PostgreSQL y comprobó que readiness devuelve 503 antes de 020, 503 con solo 020 aplicada y 200 tras aplicar 021. La prueba se ejecutó en un clúster desechable con credenciales efímeras. [Prueba nativa](../../scripts/Test-Native.ps1).
+- Las pruebas de autenticación cubren la aceptación de HTTPS reenviado por el proxy autorizado, el rechazo de cabeceras ambiguas y de conexiones sin una IP autorizada, el vencimiento de la cookie alrededor de los 30 minutos y el rechazo de un código de recuperación expirado por Identity. El caso de recuperación comprueba la configuración de 15 minutos y fuerza el vencimiento en el proveedor durante la prueba. [Pruebas de autenticación](../../tests/Integration/AuthenticationTests.cs).
+
+La compilación Release terminó sin errores ni advertencias y pasaron 14 de 14 pruebas xUnit. También pasaron la validación de la configuración de Compose, la adaptación del Caddyfile, la comprobación de sintaxis de `security.mjs` y `git diff --check`. Docker Engine no estaba disponible para repetir el recorrido HTTPS por Caddy dentro de Compose. La revisión usó PostgreSQL nativo y el servidor de pruebas de ASP.NET Core para los recorridos afectados. Los volúmenes existentes que ya tienen 020 requieren aplicar 021 con el procedimiento de abajo.
+
 ## Repetición desde la raíz
 
 Usar los [requisitos del proyecto](../../README.md), Docker para Linux, SDK .NET 10, Node 24, Edge y puertos 8080, 8443 y 8025 libres. La prueba genera credenciales efímeras y aplica [fixtures](../../tests/Integration/fixtures.sql) y [pruebas SQL](../../tests/Integration/rls.sql) en un proyecto aleatorio.
@@ -41,14 +49,18 @@ Pop-Location
 powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File scripts/Test-Compose.ps1
 ~~~
 
+Para repetir las comprobaciones focalizadas de PostgreSQL y readiness en Windows, ejecutar `scripts/Test-Native.ps1` tras compilar Release y preparar las dependencias del frontend. Requiere .NET, PostgreSQL, Node y Edge, con las herramientas de consola en PATH y los puertos 55432, 5080 y 5173 libres.
+
 ## Migración y recuperación
 
-En un volumen nuevo, Compose aplica init.sql y después [020-security.sql](../../infrastructure/database/020-security.sql). La migración es aditiva, transaccional y de una sola aplicación. Requiere el rol saas_app previo. El usuario de ejecución no posee las tablas. El inicializador de PostgreSQL solo corre en volúmenes vacíos.
+En un volumen nuevo, Compose aplica init.sql, [020-security.sql](../../infrastructure/database/020-security.sql) y [021-security-integrity.sql](../../infrastructure/database/021-security-integrity.sql). Las migraciones son transaccionales y se aplican una vez por volumen. Requieren el rol saas_app previo. El usuario de ejecución solo lee el registro de versión. El inicializador de PostgreSQL solo corre en volúmenes vacíos.
 
-Para un volumen de Fase 1, detener escrituras, conservar el archivo de entorno y crear un respaldo fuera de Git antes de aplicar 020. Verificar la restauración en un entorno separado. Con PostgreSQL de ese proyecto activo, aplicar una única vez desde la raíz.
+Para actualizar un volumen existente, detener escrituras, conservar el archivo de entorno y crear un respaldo fuera de Git. Verificar la restauración en un entorno separado. Con PostgreSQL de ese proyecto activo, ejecutar 020 únicamente si falta y después 021. La 021 rechaza filas con tenants nulos o inexistentes y revierte toda la operación si encuentra alguna. Corregir esas filas con evidencia del negocio al que pertenecen antes de reintentar.
 
 ~~~powershell
 Get-Content -Raw infrastructure/database/020-security.sql | docker compose exec -T postgres psql -X -U postgres -d saas -v ON_ERROR_STOP=1
+if ($LASTEXITCODE) { throw 'Migración interrumpida' }
+Get-Content -Raw infrastructure/database/021-security-integrity.sql | docker compose exec -T postgres psql -X -U postgres -d saas -v ON_ERROR_STOP=1
 if ($LASTEXITCODE) { throw 'Migración interrumpida' }
 docker compose --profile mail up -d --build --wait
 ~~~
@@ -58,6 +70,10 @@ Ante error, comprobar la reversión de la transacción antes de reintentar. Para
 ## Contrato local
 
 La interfaz de acceso usa https://localhost:8443 con TLS interno de Caddy. El navegador necesita confiar en la CA de ese entorno. Playwright acepta el certificado local solo en la prueba. Mailpit está en http://127.0.0.1:8025 y recibe códigos de prueba. Evitar datos reales. No hay registro público. El alta técnica de cuentas ficticias se hace con `docker compose exec -T api dotnet SaaS.Api.dll --provision ana@example.invalid` pasando la clave por entrada estándar. Para reproducir el ejemplo manual, crear ana, leo y sol con ese dominio en una base desechable vacía y aplicar fixtures.sql con psql como en la migración. Las coberturas de prueba vigentes duran un día.
+
+La API acepta un único valor `https` de `X-Forwarded-Proto` cuando la IP de la conexión directa corresponde a Caddy. Compose asigna por defecto `172.30.250.2` en una red de proxy dedicada. En caso de solapamiento, configurar juntos `TRUSTED_PROXY_SUBNET` y `TRUSTED_PROXY_ADDRESS` en el entorno de Compose. Caddy reemplaza el esquema enviado por el cliente con el de la conexión que recibe. [Comportamiento de Caddy](https://caddyserver.com/docs/caddyfile/directives/reverse_proxy#defaults).
+
+`GET /api/health/ready` exige la versión 21 del esquema de seguridad y responde 503 con `{"status":"unavailable"}` si falta o la base no es accesible. `GET /api/health/live` comprueba que el proceso responde.
 
 Rutas bajo `/api/security`, documentadas también en `/api/openapi/v1.json`. Para cada mutación obtener antes GET /csrf y enviar token en X-CSRF con la cookie correspondiente. Renovar el token tras el cambio de identidad.
 
@@ -84,4 +100,4 @@ Propietario y administrador cuentan con permisos de lectura de directorio, agend
 
 ## Límites de la verificación
 
-La suite probó permisos, revocación y reutilización de código. No simuló el paso de los 15 o 30 minutos, saturación del límite global ni fallos de entrega SMTP. El correo es local y la aceptación de la solicitud no garantiza entrega. Antes de una exposición externa revisar protección de claves, límites, correo, respaldos, auditoría y certificados. Se requiere autorización adicional para Fase 3.
+La revisión inicial probó permisos, revocación y reutilización de código. La revisión focalizada añade pruebas de expiración. Quedan pendientes las pruebas de saturación del límite global y fallos de entrega SMTP. El correo es local. Antes de una exposición externa revisar protección de claves, límites, correo, respaldos, auditoría y certificados. Se requiere autorización adicional para Fase 3.

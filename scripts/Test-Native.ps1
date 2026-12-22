@@ -17,22 +17,27 @@ function Wait-ForStatus([string]$Url) {
     }
     throw "Timeout $Url"
 }
+function Assert-ReadinessUnavailable {
+    try {
+        Invoke-WebRequest 'http://127.0.0.1:5080/api/health/ready' -UseBasicParsing -TimeoutSec 3 | Out-Null
+    } catch {
+        if ([int]$_.Exception.Response.StatusCode -eq 503) { return }
+        throw
+    }
+    throw 'Readiness accepted an incomplete security schema'
+}
 try {
     foreach ($port in 55432,5080,5173) {
         if ([Net.NetworkInformation.IPGlobalProperties]::GetIPGlobalProperties().GetActiveTcpListeners().Port -contains $port) {
             throw "Port $port is already in use"
         }
     }
-    foreach ($line in Get-Content .env) {
-        if ($line -match '^(POSTGRES_PASSWORD|APP_DB_PASSWORD)=([0-9A-F]{64})$') {
-            [Environment]::SetEnvironmentVariable($Matches[1], $Matches[2], 'Process')
-        }
-    }
-    if (!$env:POSTGRES_PASSWORD -or !$env:APP_DB_PASSWORD) { throw 'Missing local credentials' }
-    $env:PGPASSWORD = $env:POSTGRES_PASSWORD
+    $postgresPassword = [guid]::NewGuid().ToString('N')
+    $env:APP_DB_PASSWORD = [guid]::NewGuid().ToString('N')
+    $env:PGPASSWORD = $postgresPassword
     $passwordFile = Join-Path $work 'init-password'
     try {
-        [IO.File]::WriteAllText($passwordFile, $env:POSTGRES_PASSWORD, [Text.Encoding]::ASCII)
+        [IO.File]::WriteAllText($passwordFile, $postgresPassword, [Text.Encoding]::ASCII)
         initdb.exe -D $data -U postgres -A scram-sha-256 "--pwfile=$passwordFile" -E UTF8 --locale=C
         Assert-ExitCode
     } finally { Remove-Item -LiteralPath $passwordFile -ErrorAction SilentlyContinue }
@@ -56,11 +61,21 @@ try {
     $value = psql.exe -X -d saas -Atc 'SELECT id FROM probe'
     if ($value -ne '42') { throw 'Persistence failed' }
     $env:ConnectionStrings__Database = "Host=127.0.0.1;Port=55432;Database=saas;Username=saas_app;Password=$env:APP_DB_PASSWORD;Timeout=3"
-    $env:POSTGRES_PASSWORD = $env:APP_DB_PASSWORD = $env:PGPASSWORD = $null
-    $env:PGUSER = $env:PGPORT = $env:PGHOST = $null
     $api = Start-Process dotnet.exe -ArgumentList 'SaaS.Api.dll','--urls','http://127.0.0.1:5080' -WorkingDirectory 'src/backend/SaaS.Api/bin/Release/net10.0' -WindowStyle Hidden -PassThru -RedirectStandardOutput "$work/api.log" -RedirectStandardError "$work/api-error.log"
     $env:ConnectionStrings__Database = $null
+    Wait-ForStatus 'http://127.0.0.1:5080/api/health/live'
+    Assert-ReadinessUnavailable
+    psql.exe -X -v ON_ERROR_STOP=1 -d saas -f infrastructure/database/020-security.sql
+    Assert-ExitCode
+    Assert-ReadinessUnavailable
+    psql.exe -X -v ON_ERROR_STOP=1 -d saas -f infrastructure/database/021-security-integrity.sql
+    Assert-ExitCode
+    psql.exe -X -v ON_ERROR_STOP=1 -d saas -f tests/Integration/tenant-integrity.sql
+    Assert-ExitCode
+    $env:APP_DB_PASSWORD = $env:PGPASSWORD = $null
+    $env:PGUSER = $env:PGPORT = $env:PGHOST = $null
     Wait-ForStatus 'http://127.0.0.1:5080/api/health/ready'
+    'PASS: Readiness returns 503 before 020 and 021, then 200. Tenant integrity checks passed.'
     if ($UseCaddy) {
         $env:LISTEN_ADDRESS = ':5173'
         $env:BIND_ADDRESS = '127.0.0.1'
