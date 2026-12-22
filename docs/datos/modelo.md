@@ -37,6 +37,17 @@ erDiagram
   Branch ||--o{ CashSession : abre
   CashSession ||--o{ CashMovement : registra
   Branch ||--o{ Subscription : contrata
+  Plan ||--o{ PlanVersion : publica
+  PlanVersion ||--o{ Subscription : define
+  PlanVersion ||--o{ PlanFeature : incluye
+  Feature ||--o{ PlanFeature : integra
+  Tenant ||--o{ Entitlement : recibe
+  Branch o|--o{ Entitlement : delimita
+  Feature ||--o{ Entitlement : habilita
+  CommercialAgreement ||--o{ AgreementCharge : genera
+  Coverage ||--o{ Entitlement : origina
+  SubscriptionTerm ||--o{ SubscriptionInvoice : determina
+
   Subscription ||--o{ SubscriptionInvoice : genera
   Partner ||--o{ Referral : consigue
   Branch ||--o| Referral : procede
@@ -119,7 +130,7 @@ El signo ? indica un vínculo o dato opcional. El catálogo recoge campos princi
 
 | Entidad | Campos principales |
 |---|---|
-| Sale | BranchId, CustomerId?, AttentionId?, Subtotal, Discount, Total, Status |
+| Sale | BranchId, CustomerId?, AttentionId?, OperationKey, PolicyRevision, Subtotal, Discount, Total, Status |
 | SaleItem | SaleId, ServiceId?, ProductId?, Quantity, UnitPrice, UnitCost |
 | Payment | SaleId, PaymentMethodId, Amount, Reference?, Status |
 | PaymentMethod | Name, Type |
@@ -130,7 +141,7 @@ El signo ? indica un vínculo o dato opcional. El catálogo recoge campos princi
 | Entidad | Campos principales |
 |---|---|
 | StockBalance | BranchId, ProductId, Quantity |
-| StockMovement | BranchId, ProductId, Type, Quantity, Reason |
+| StockMovement | BranchId, ProductId, SaleItemId?, ReversesMovementId?, Type, Quantity, Reason |
 
 ### finance — Caja
 
@@ -146,10 +157,37 @@ El signo ? indica un vínculo o dato opcional. El catálogo recoge campos princi
 
 | Entidad | Campos principales |
 |---|---|
-| Plan | Name, MonthlyPrice, Currency |
-| Subscription | BranchId, PlanId, Status, StartDate, NextBillingDate |
-| SubscriptionInvoice | SubscriptionId, Period, Amount, DueDate, Status |
+| Plan | Name, Status |
+| PlanVersion | PlanId, Version, MonthlyPrice, Currency, PublishedAt |
+| PlanFeature | PlanVersionId, FeatureId |
+| AddOnVersion | Code, Version, FeatureId, Scope, Price, Currency, Period |
+| CommercialAgreement | BranchId?, AddOnVersionId?, Reference, Status, StartsAt, EndsAt?, AgreedPrice, Currency |
+| Subscription | BranchId, PlanVersionId, Status, StartDate, NextBillingDate, GraceUntil? |
+| SubscriptionTerm | SubscriptionId, PlanVersionId, StartsAt, EndsAt? |
+| SubscriptionInvoice | SubscriptionId, SubscriptionTermId, Period, Amount, Currency, DueDate, Status |
+| AgreementCharge | AgreementId, Period, Amount, Currency, DueDate, Status |
+| AgreementPayment | ChargeId, Amount, PaidAt, Reference |
 | SubscriptionPayment | InvoiceId, Amount, PaidAt, Reference |
+
+Plan, versiones y composición son globales. Mantener periodos sin solapamiento por suscripción y sincronizar la versión actual con el periodo vigente. Un acuerdo empresarial puede cubrir funciones propias del negocio sin reemplazar suscripciones locales. Registrar la contratación individual mediante un acuerdo con versión de adicional.
+
+### features — Funcionalidades propuestas en el [ADR-015](../adr/ADR-015.md)
+
+| Entidad | Campos principales |
+|---|---|
+| Feature | Key, Module, ExecutionScope, Status, StableVersion?, Revision |
+| FeatureDependency | FeatureId, RequiredFeatureId |
+| Coverage | BranchId?, SourceType, SourceId, SourceRevision, Status, StartsAt, EndsAt?, GraceUntil?, Revision |
+| Entitlement | BranchId?, FeatureId, Effect, CoverageId, StartsAt, EndsAt?, Revision |
+| ModuleSettings | BranchId?, Module, Enabled, SchemaVersion, Values, Revision |
+| RolloutRule | FeatureId, Environment, Mode, TargetKind, Variant?, Percentage, Seed, StartsAt, EndsAt?, Revision |
+| RolloutTarget | RuleId, BranchId? |
+| IntegrationBinding | BranchId?, Module, Provider, SecretRef, SecretVersion, Status, RotatedAt? |
+| ConfigurationChange | ActorId, Scope, Target, PreviousRevision?, Revision, RedactedDiff, Reason, OccurredAt, CorrelationId |
+
+Feature, dependencias y reglas generales son globales. Los destinos, derechos, ajustes y vínculos exigen TenantId. BranchId ausente representa el negocio. Separar la auditoría global de la empresarial. Aplicar claves compuestas de negocio y sucursal a referencias locales y RLS. Cada derecho procede de exactamente un periodo o acuerdo del mismo ámbito, con efecto de concesión o exclusión y vigencia limitada por el origen. Evitar duplicados por origen, clave y revisión.
+
+Exigir clave de catálogo única, pares de dependencias únicos sin ciclos, porcentajes de 0 a 100 y una regla vigente por entorno y clave. Mantener una revisión actual de ajustes por módulo y ámbito, incluido el empresarial. Conservar revisiones anteriores. Values excluye secretos y SecretRef identifica una entrada externa.
 
 ### partners — Socios
 
@@ -158,11 +196,17 @@ El signo ? indica un vínculo o dato opcional. El catálogo recoge campos princi
 | Partner | Name, Contact, Status |
 | Referral | PartnerId, BranchId, AssignedAt, Status |
 | PartnerCommissionRule | PartnerId, Amount, EffectiveFrom, EffectiveTo? |
-| PartnerCommission | ReferralId, InvoiceId, Amount, Status |
+| PartnerCommission | ReferralId, InvoiceId, RuleId, Amount, Status |
 | PartnerPayout | PartnerId, Amount, PaidAt, Reference |
 | PartnerPayoutItem | PayoutId, CommissionId |
 
 Reservar loyalty para fidelización, audit para trazabilidad y platform para configuración general y operaciones internas. Sus campos se detallarán en la fase correspondiente.
+
+### Integridad de la transición y de los cargos
+
+Coverage proyecta una fuente de prueba, acuerdo manual de piloto, periodo de suscripción o acuerdo comercial. Para las dos primeras, conservar el registro provisional en Features con referencia, responsable, ámbito y vigencia. Para las definitivas exigir referencia al periodo o acuerdo correspondiente, con claves foráneas específicas por tipo y ámbito. Validar unicidad por origen y revisión y una sola cobertura base vigente por sucursal. Las coberturas de adicionales pueden coexistir. Un derecho heredado conserva su origen empresarial.
+
+Facturar la cuota base una vez por suscripción y periodo, verificando que el periodo contratado pertenece a esa suscripción. Facturar cada adicional una vez por acuerdo y periodo. PartnerCommission solo referencia SubscriptionInvoice. Conservar importes y versiones de origen al cambiar la oferta. Exigir clave de operación única por negocio para ventas y una sola compensación total por movimiento original.
 
 ## Integridad
 

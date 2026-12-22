@@ -42,6 +42,12 @@ Prueba configurable de 14 días. Primer pago activa la suscripción. Prueba venc
 
 Generar comisión únicamente por referido vigente y cuota íntegra conciliada que cumpla las condiciones del periodo, una sola vez. Estados generada, aprobada, pagada y revertida. Ajustar devoluciones con trazabilidad.
 
+## Planes y adicionales propuestos
+
+Mantener el ejemplo de S/ 120 y S/ 40 para la cuota base. Publicar versiones de planes con funcionalidades incluidas y precios por moneda. Cada sucursal conserva su versión hasta el cambio pactado. Ofrecer adicionales individuales con precio, periodicidad, ámbito y vigencia propios. Documentar excepciones comerciales con referencia y fecha de fin. Separar cargos adicionales de la cuota elegible para referidos hasta acordar comisiones, prorrateo y devoluciones.
+
+Por ejemplo, un negocio contrata recordatorios para dos locales con agenda. Puede apagarlos en uno sin cancelar el contrato. Si termina el adicional, ambos pierden los envíos salvo que otra concesión vigente los cubra. Los turnos se conservan. Una activación gradual tampoco modifica la factura. Mostrar requisitos y disponibilidad antes de contratar. Aplicar las reglas de [cobertura y suspensión](../adr/ADR-015.md) por ámbito.
+
 ## Operación y reportes
 
 Efectivo, Yape, Plin, tarjeta, transferencia y pago mixto. Registrar Yape y Plin manualmente sin atribuir confirmación automática. Separar ingresos digitales del efectivo físico en cierre y distinguir pagos operativos de cuotas SaaS.

@@ -1,6 +1,6 @@
 # Registro de decisiones arquitectónicas
 
-Las 14 decisiones están propuestas y pendientes de aprobación. La fuente de estado individual es el encabezado de cada ADR.
+Las 15 decisiones están propuestas y pendientes de aprobación. La fuente de estado individual es el encabezado de cada ADR.
 
 - [ADR-001 · Monolito modular](ADR-001.md)
 - [ADR-002 · React y TypeScript](ADR-002.md)
@@ -16,6 +16,7 @@ Las 14 decisiones están propuestas y pendientes de aprobación. La fuente de es
 - [ADR-012 · PWA con operaciones en línea](ADR-012.md)
 - [ADR-013 · Comisiones de referidos](ADR-013.md)
 - [ADR-014 · Dominio configurable por rubro](ADR-014.md)
+- [ADR-015 · Gestión dinámica de funcionalidades por negocio y sucursal](ADR-015.md)
 
 ## Procedimiento
 

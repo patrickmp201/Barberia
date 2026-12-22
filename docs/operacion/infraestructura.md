@@ -8,6 +8,10 @@ Objetivo de coste incremental de demostración S/ 0 al mes, condicionado a equip
 
 Antes de clientes reales validar servidor persistente, continuidad, monitorización, copias externas y recuperación. Al crecer evaluar PostgreSQL administrado, objetos y caché. En demanda avanzada evaluar réplicas de aplicación y extracción selectiva según métricas. Diferir Kubernetes, microservicios, RabbitMQ y Redis hasta justificar necesidad.
 
+## Operación propuesta de funcionalidades
+
+Usar reglas separadas por entorno. Validar primero con datos ficticios, ampliar la cohorte gradualmente y vigilar errores y denegaciones por clave. Ante regresión activar el apagado de emergencia, comprobar API y trabajos y restaurar la revisión anterior con motivo auditado. Conciliar derechos con contratos después de restaurar respaldos. Verificar vínculos con el gestor de secretos y rotación antes de reanudar integraciones según [seguridad](../seguridad/aislamiento.md).
+
 ## Flujo propuesto en GitHub Actions
 
 1. En push o pull request instalar dependencias. Compilar backend y frontend, ejecutar lint y comprobación TypeScript.

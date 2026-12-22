@@ -1,6 +1,6 @@
 # Plataforma SaaS de gestión de negocios de servicios
 
-**Propuesta 1.0 · Fase 0 · Pendiente de aprobación**
+**Propuesta 1.1 · Fase 0 · Pendiente de aprobación**
 
 El primer objetivo es demostrar a una barbería una jornada completa, desde la reserva web o llegada espontánea hasta el cobro y cierre de caja. La extensión prevista incluye peluquerías, spas y centros estéticos. Solo se ha autorizado documentar. Las tecnologías, reglas comerciales, controles y metas describen la propuesta.
 
@@ -41,11 +41,13 @@ Las casillas vacías indican decisiones pendientes. Registrar aprobación explí
 - [ ] Gracia configurable de 5 días.
 - [ ] MVP operativo antes de automatizar suscripciones.
 - [ ] Integración SUNAT futura e independiente.
+- [ ] [Gestión dinámica de funcionalidades, contratos y despliegues por ámbito](adr/ADR-015.md).
 
 ## Historial
 
 | Versión | Fase | Cambio |
 |---|---|---|
 | 1.0 | 0 | Propuesta inicial organizada por responsabilidad y 14 ADR propuestos |
+| 1.1 | 0 | ADR-015 y planificación de funcionalidades por negocio y sucursal |
 
 En cada fase revisar documentos afectados, enlaces, estado de historias, evidencias de aceptación y decisiones. Conservar la distinción entre propuesta, aprobación y resultado verificado.

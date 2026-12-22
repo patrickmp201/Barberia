@@ -101,6 +101,15 @@ Todos los elementos están pendientes. P0 cubre el MVP, P1 el piloto y comercial
 - [ ] INV-05 · P1 · Ajustes auditados
 - [ ] INV-06 · P2 · Transferencias entre sucursales
 
+## Funcionalidades por ámbito · [ADR-015](../adr/ADR-015.md)
+
+- [ ] FUN-01 · P0 · Resolver catálogo, dependencias y derechos por negocio y local con aislamiento y auditoría
+- [ ] FUN-02 · P0 · Validar configuración independiente y aplicar capacidades y permisos en servidor y frontend
+- [ ] FUN-03 · P0 · Probar baja, conservación, reversión y reactivación
+- [ ] FUN-04 · P1 · Controlar despliegues progresivos y aislar secretos antes de integrar proveedores
+- [ ] FUN-05 · P1 · Administrar planes versionados, adicionales, acuerdos y derechos desde el panel SaaS
+- [ ] FUN-06 · P1 · Previsualizar, auditar y revertir ajustes y flags por ámbito desde el panel
+
 ## Administración SaaS
 
 - [ ] SAA-01 · P1 · Gestionar planes

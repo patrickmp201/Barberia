@@ -33,13 +33,29 @@ Referencias de diseño sobre [RLS en PostgreSQL](https://www.postgresql.org/docs
 | Consultar ingresos totales | Sí | Sí | — | Parcial | — |
 | Comisiones | Sí | Sí | — | — | Propias |
 | Inventario | Sí | Sí | — | Opcional | — |
-| Suscripción | Sí | — | — | — | — |
+| Consultar suscripción y solicitar cambios | Sí | — | — | — | — |
+| Ajustes delegados y rotación de vínculos propios | Opcional | — | — | — | — |
+| Publicar planes, conceder derechos o cambiar flags | — | — | — | — | — |
+| Consultar historial tras baja | Opcional | Opcional | — | — | — |
+| Cerrar pendientes o revertir tras baja | Opcional | Opcional | — | Opcional | — |
 
 El guion deniega acceso. Los permisos opcionales requieren asignación explícita. Definir alcance parcial antes de habilitarlo. Roles configurables sujetos al ámbito autorizado. Superadministrador gestiona la plataforma, soporte accede temporalmente con justificación y auditoría, socio solo consulta referidos y comisiones propios.
 
 ## Autenticación y protección transversal
 
 Identity con cookies HttpOnly y Secure bajo el mismo origen, protección CSRF, expiración, revocación, recuperación segura, límites de intentos y MFA para administración SaaS. HTTPS, cabeceras seguras, validación en servidor, consultas parametrizadas, prevención de XSS, límites de formato y tamaño de archivos. Enlaces públicos de alcance limitado. Revisar dependencias automáticamente. Auditar accesos, cambios de permisos, soporte, acciones financieras e intervenciones manuales. Excluir contraseñas, tokens y datos sensibles de los registros.
+
+## Controles propuestos para el [ADR-015](../adr/ADR-015.md)
+
+Separar permisos de publicar planes, asignar derechos, gestionar flags, editar ajustes delegados y rotar credenciales. El propietario solo podrá modificar ajustes delegados y gestionar conexiones propias con permiso explícito. El superadministrador operará sobre un ámbito seleccionado y validado con MFA, sin acceso implícito a datos operativos. Registrar cada cambio y su motivo en una bitácora inmutable dentro de la transacción. Rechazar revisiones obsoletas y cambios sin auditoría.
+
+Revalidar capacidad y permiso en API, exportaciones, suscripciones y entregas SignalR, trabajos y reintentos. En consultas consolidadas filtrar cada sucursal antes de agregar. Para reservas anónimas resolver el local desde el perfil publicado y exigir acción pública habilitada. Descartar decisiones de interfaz al cambiar de contexto. Evitar caché compartida de capacidades.
+
+Guardar credenciales cifradas en un gestor de secretos separado por entorno, tenant, proveedor y sucursal cuando proceda. Resolver la referencia desde el vínculo autorizado en servidor. Solo el proceso de integración podrá leer el valor con privilegio mínimo. Permitir sustitución sin lectura posterior en el panel. Excluir valores de respuestas, logs, diffs, PWA y colas. Auditar uso, rotación y revocación por metadatos. Ante baja bloquear el vínculo afectado sin revocar credenciales compartidas con otros locales activos. Ante fallo denegar la integración sin recurrir a credenciales globales.
+
+Cada acción opcional requiere permiso independiente. Para continuidad exigir recurso previo a la baja, contexto válido y autorización específica por operación. Limitar al efecto original y registrar actor y motivo. Una suspensión permite gestionar la regularización por un canal administrativo independiente. Un trabajador, socio o agente de soporte no puede autoconcederse derechos. Los procesos diferidos deben usar identidad de servicio limitada y revalidar la delegación cuando actúen por un usuario.
+
+El servidor selecciona la referencia de integración y comprueba su pertenencia antes de solicitar el secreto. Invalidar el vínculo anterior al rotar y comprobar que trabajos pendientes obtienen únicamente la versión vigente. La administración de flags globales requiere permiso de plataforma separado del permiso de editar un destino empresarial.
 
 ## Registro de riesgos
 
@@ -48,20 +64,4 @@ Identity con cookies HttpOnly y Secure bajo el mismo origen, protección CSRF, e
 | Filtración entre empresas | Crítico | Capas de aislamiento y pruebas cruzadas |
 | Reservas duplicadas | Crítico | Exclusión temporal y concurrencia |
 | Doble cobro | Crítico | Idempotencia, unicidad y reintentos |
-| Pérdida de información | Crítico | Copias externas y restauración ensayada |
-| Abuso administrativo | Crítico | MFA, privilegio mínimo y auditoría |
-| Manipulación de caja | Alto | Autorización y reversión trazable |
-| Reservas falsas | Alto | Límites y verificación configurable |
-| Comisión incorrecta | Alto | Versionado e historial |
-| Exposición de datos personales | Alto | Minimización y acceso restringido |
-| Agenda desactualizada | Alto | Fuente central, refresco y alertas |
-| Inventario inconsistente | Alto | Transacciones y validación concurrente |
-| Caída de infraestructura gratuita | Alto | Limitar a demostración |
-| Dependencia de proveedores | Medio | Adaptadores y contenedores |
-| Crecimiento del alcance | Alto | Prioridades y aceptación por fase |
-| Complejidad prematura | Alto | Modularidad y dependencias justificadas |
-| Baja adopción | Alto | Flujos rápidos y validación en campo |
-
-## Pendientes antes del piloto real
-
-Validar en Perú privacidad, avisos, consentimiento para comunicaciones, retención, eliminación, responsabilidades de plataforma y negocio, proveedores, tributación y comprobantes. Separar el registro de venta interna de la futura emisión electrónica SUNAT. La revisión normativa sigue pendiente.
+| Pérdida de información | Crítico | C

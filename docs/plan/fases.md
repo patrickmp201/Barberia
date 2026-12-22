@@ -8,6 +8,8 @@ Estimaciones preliminares en semanas para un desarrollador full stack dedicado, 
 
 Secuencia de historias en [backlog](backlog.md) por prefijo. TEC → AUT → NEG → AGE → COL → CRM/POS/CAJ → REP y validación transversal → INV y pendientes operativos P1 → SAA → EXT. Reservar EXT-01 para P1. Las pruebas y la seguridad acompañan cada fase.
 
+- [ ] Revisar el [ADR-015](../adr/ADR-015.md) con el propietario y registrar su decisión. Reestimar el esfuerzo de FUN-01 a FUN-06 antes de comprometer fechas. Las cifras anteriores corresponden al alcance inicial.
+
 ## Fase 1 · Infraestructura técnica
 
 Estimación en semanas — 1
@@ -23,6 +25,7 @@ Estimación en semanas — 1
 
 Estimación en semanas — 1–2
 
+- [ ] FUN-01 · Probar dos tenants, herencia, exclusiones, ciclos y auditoría con acuerdos ficticios y suscripciones de prueba sin automatizar cobros
 - [ ] Crear dos negocios independientes
 - [ ] Iniciar y cerrar sesión
 - [ ] Limitar acceso a negocios y sucursales autorizados
@@ -35,6 +38,7 @@ Estimación en semanas — 1–2
 
 Estimación en semanas — 1
 
+- [ ] FUN-02 · Validar ajustes por módulo y denegar una acción sin permiso o cobertura en ruta directa y API. Repetir al incorporar cada módulo
 - [ ] Configurar negocio como propietario
 - [ ] Registrar varias sucursales
 - [ ] Agregar trabajadores
@@ -80,6 +84,7 @@ Estimación en semanas — 2
 
 Estimación en semanas — 1–2
 
+- [ ] FUN-03 · Desactivar y reactivar sin perder historial ni duplicar efectos. Verificar revocación con sesión abierta
 - [ ] Mostrar resultados diarios al propietario
 - [ ] Validar uso móvil
 - [ ] Instalar PWA en dispositivos compatibles
@@ -92,6 +97,7 @@ Estimación en semanas — 1–2
 
 Estimación en semanas — 1–2
 
+- [ ] FUN-04 · Probar cohortes estables, apagado inmediato y rotación aislada antes del piloto y de EXT-01
 - [ ] Descontar existencias al vender
 - [ ] Evitar stock inválido bajo concurrencia
 - [ ] Auditar ajustes
@@ -102,6 +108,7 @@ Estimación en semanas — 1–2
 
 Estimación en semanas — 1–2
 
+- [ ] FUN-05 y FUN-06 · Desde superadministración publicar otra versión, asignar un adicional, previsualizar dependencias y revertir un cambio auditado sin alterar cuotas anteriores
 - [ ] Asignar suscripción por sucursal
 - [ ] Detectar vencimientos
 - [ ] Registrar socios y referidos

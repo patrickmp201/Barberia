@@ -15,7 +15,7 @@ service-business-saas/
 │   │   ├── SaaS.Api/{Configuration,Middleware,Program.cs}
 │   │   ├── BuildingBlocks/{Domain,Application,Persistence,MultiTenancy,Security}
 │   │   └── Modules/
-│   │       ├── Identity, Tenancy, Workforce, Catalog
+│   │       ├── Identity, Tenancy, Features, Workforce, Catalog
 │   │       ├── Scheduling, Customers, Sales, Inventory
 │   │       ├── Cash, Reporting, Billing, Partners
 │   │       └── Loyalty, Notifications, Audit
@@ -26,7 +26,7 @@ service-business-saas/
 │       │   ├── features/
 │       │   │   ├── auth, dashboard, scheduling, queue
 │       │   │   ├── customers, workers, catalog, sales
-│       │   │   └── inventory, cash, billing, public-portal
+│       │   │   └── inventory, cash, billing, capabilities, platform-admin, public-portal
 │       │   └── shared, hooks, api, styles, types
 │       └── package.json
 ├── tests/{Unit,Integration,Architecture,Security,E2E}
@@ -41,6 +41,8 @@ service-business-saas/
 ~~~
 
 Las listas separadas por comas representan elementos hermanos. Queue pertenece al dominio Scheduling. El portal público consume contratos de negocio. Documentar el contrato de API en docs/api al introducir los endpoints. Separar las capas internas según [diseño](diseno.md).
+
+Features pertenece al backend. En frontend, capabilities consume las acciones permitidas y platform-admin administra configuración mediante contratos autorizados. Compartir artefactos entre clientes y reservar las diferencias comerciales para los datos del [ADR-015](../adr/ADR-015.md).
 
 ## Control de versiones
 
