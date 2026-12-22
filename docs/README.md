@@ -26,6 +26,7 @@ Primera demostración comercial al cierre de la fase 7 en 13–20 semanas estima
 | Motor de disponibilidad, concurrencia, estados y retrasos | [Agenda y cola](producto/agenda.md) |
 | Bocetos, interacciones, portal y PWA | [Experiencia de usuario](producto/experiencia.md) |
 | Componentes, marca y accesibilidad | [Sistema de diseño](producto/design-system.md) |
+| Landing visual, variantes y componentes | [Demo Next.js](producto/landing-visual.md) |
 | Tecnologías, módulos, comunicación y expansión | [Diseño técnico](arquitectura/diseno.md) |
 | Organización futura, ramas y versiones | [Repositorio](arquitectura/repositorio.md) |
 | Diagrama, entidades, campos e integridad | [Modelo lógico](datos/modelo.md) |

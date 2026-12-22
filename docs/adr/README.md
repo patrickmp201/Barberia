@@ -1,5 +1,9 @@
 # Registro de decisiones arquitectónicas
 
+## 2026-12-22 · Propietario · Landing visual
+
+Autorizó Next.js para la demo visual responsive y su publicación en Vercel. El alcance y los límites de la migración se registran en [ADR-016](ADR-016.md).
+
 ## 2026-12-21 · Propietario · Segunda autorización
 
 Cierre de Fase 1 e inicio autónomo de Fase 2, exclusivamente AUT-01 a AUT-08 y FUN-01 conforme a 1.3. Sin gastos, despliegues externos ni Fase 3.
