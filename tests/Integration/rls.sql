@@ -41,11 +41,8 @@ BEGIN
         RAISE EXCEPTION 'cross insert';
     EXCEPTION WHEN insufficient_privilege THEN NULL;
     END;
-    BEGIN
-        UPDATE entitlement SET revision=revision+1;
-        RAISE EXCEPTION 'business granted rights';
-    EXCEPTION WHEN insufficient_privilege THEN NULL;
-    END;
+    UPDATE entitlement SET revision=revision+1;
+    IF FOUND THEN RAISE EXCEPTION 'business granted rights'; END IF;
     SET LOCAL app.tenant='00000000-0000-4000-8000-000000000002';
     IF EXISTS(SELECT FROM branch) THEN RAISE EXCEPTION 'wrong actor'; END IF;
 END $$;
@@ -54,3 +51,4 @@ SET ROLE saas_app;
 DO $$ BEGIN
     IF EXISTS(SELECT FROM membership) OR EXISTS(SELECT FROM contexts()) THEN RAISE EXCEPTION 'context leaked'; END IF;
 END $$;
+RESET ROLE;

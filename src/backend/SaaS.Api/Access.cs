@@ -9,7 +9,7 @@ public static class Access
 {
     private static readonly Dictionary<string, string[]> Permissions = new()
     {
-        ["owner"] = ["members.manage", "directory.read", "schedule.read", "queue.read"],
+        ["owner"] = ["members.manage", "configuration.revert", "directory.read", "schedule.read", "queue.read"],
         ["administrator"] = ["directory.read", "schedule.read", "queue.read"],
         ["reception"] = ["schedule.read", "queue.read"],
         ["cashier"] = ["directory.read"],
@@ -41,16 +41,12 @@ public static class Access
             await tx.CommitAsync(ct);
             return result;
         });
+        BusinessConfiguration.Map(scoped);
         scoped.MapGet("/actions", async (Guid tenant, Guid branch, DbContext db, HttpContext http,
             IConfiguration config, CancellationToken ct) =>
         {
-            var grants = await db.Database.SqlQuery<Grant>($"""
-                SELECT branch_id AS "BranchId",feature AS "Feature",effect AS "Effect" FROM entitlement
-                WHERE tenant_id={tenant} AND (branch_id IS NULL OR branch_id={branch})
-                AND starts<=now() AND ends>now()
-                """).ToArrayAsync(ct);
             var permissions = (string[])http.Items["permissions"]!;
-            return new { permissions, features = Features.Catalog.Resolve(branch, grants, permissions, config) };
+            return new { permissions, features = await Resolve(db, tenant, branch, permissions, config, ct) };
         });
         var members = scoped.MapGroup("/members");
         members.AddEndpointFilter((context, next) =>
@@ -86,7 +82,22 @@ public static class Access
         });
     }
 
-    private static async Task<Assignment[]> Assignments(DbContext db, ClaimsPrincipal actor,
+    public static async Task<string[]> Resolve(DbContext db, Guid tenant, Guid branch, string[] permissions,
+        IConfiguration config, CancellationToken ct)
+    {
+        var grants = await db.Database.SqlQuery<Grant>($"""
+            SELECT branch_id AS "BranchId",feature AS "Feature",effect AS "Effect" FROM entitlement
+            WHERE tenant_id={tenant} AND (branch_id IS NULL OR branch_id={branch})
+            AND starts<=now() AND ends>now()
+            """).ToArrayAsync(ct);
+        var disabled = await db.Database.SqlQuery<string>($"""
+            SELECT feature AS "Value" FROM feature_flag
+            WHERE tenant_id={tenant} AND (branch_id IS NULL OR branch_id={branch}) AND NOT enabled
+            """).ToArrayAsync(ct);
+        return Features.Catalog.Resolve(branch, grants, permissions, config, disabled);
+    }
+
+    public static async Task<Assignment[]> Assignments(DbContext db, ClaimsPrincipal actor,
         Guid tenant, Guid branch, CancellationToken ct)
     {
         var id = actor.FindFirstValue(ClaimTypes.NameIdentifier) ?? throw new InvalidOperationException();

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { probe, type State } from './health'
 import { Security } from './Security'
+import { Catalog } from './Catalog'
 import './styles.css'
 
 const label: Record<State, string> = {
@@ -27,11 +28,13 @@ function App() {
   }, [attempt])
 
   const busy = db === 'checking'
+  if (location.protocol === 'https:') return <main className="workspace">
+    <header>Plataforma de servicios</header>
+    <Security />
+  </main>
   return <main>
     <header><span aria-hidden="true">◫</span> Plataforma de servicios</header>
-    {location.protocol === "https:" && <Security />}
     <section>
-      <small>FASE 2 / LOCAL</small>
       <h1>Estado del entorno</h1>
       <dl aria-live="polite">
         <dt>Interfaz web</dt><dd data-state="ready">Disponible</dd>
@@ -48,4 +51,5 @@ function App() {
 }
 
 const root = document.getElementById('root')
-if (root) createRoot(root).render(<App />)
+if (root) createRoot(root).render(location.pathname.startsWith('/catalog/')
+  ? <Catalog path={location.pathname} /> : <App />)

@@ -18,7 +18,7 @@ const email = name => name + '@example.invalid'
 for (const name of ['ana', 'leo', 'sol']) {
   execute(['api', 'dotnet', 'SaaS.Api.dll', '--provision', email(name)], password + '\n')
 }
-for (const file of ['tenant-integrity', 'fixtures', 'rls']) sql(readFileSync('tests/Integration/' + file + '.sql'))
+for (const file of ['tenant-integrity', 'business-rls', 'fixtures', 'rls']) sql(readFileSync('tests/Integration/' + file + '.sql'))
 
 const client = () => request.newContext({baseURL:'https://localhost:8443/api/security/', ignoreHTTPSErrors:true})
 async function send(api, path, status, data, method = data ? 'POST' : 'GET') {
@@ -47,6 +47,15 @@ await send(ana,scope(2,1)+'/actions',403)
 await send(sol,scope(1,1)+'/members',403)
 await send(leo,scope(1,1)+'/members',403)
 assert.equal((await send(ana,scope(1,1)+'/members',200)).length,2)
+for (const kind of ['business','location','worker','service','hours','commission','product','theme','settings']) {
+  await send(leo,scope(1,1)+'/configuration/'+kind,403)
+  await send(ana,scope(2,1)+'/configuration/'+kind,403)
+}
+await send(ana,scope(1,2)+'/configuration/hours',403)
+await send(ana,scope(1,1)+'/configuration/service',400,{
+  revision:0,active:true,reason:'Prueba',data:{name:'Inválido',price:10,duration:-5,visible:true}
+})
+await send(ana,'platform/contexts',403)
 const change = {email:email('leo'),role:'worker',active:false,revision:1,reason:'Prueba'}
 await send(leo,scope(1,1)+'/members',403,change,'PUT')
 await send(ana,scope(2,1)+'/members',403,change,'PUT')
@@ -73,6 +82,17 @@ try {
   assert.ok(await page.evaluate(() => globalThis.document.body.scrollWidth <= 360))
   await page.getByText("Administrar accesos").click()
   await page.getByText(/leo@example.invalid/).waitFor()
+  await selector.selectOption(scope(1,1))
+  await page.getByRole('button',{name:'Servicios',exact:true}).click()
+  await page.getByLabel('Nombre',{exact:true}).fill('Corte clásico')
+  await page.getByLabel('Precio (S/)').fill('35')
+  await page.getByLabel('Duración (minutos)').fill('30')
+  await page.getByLabel('Visible en el catálogo').check()
+  await page.getByLabel('Motivo del cambio').fill('Precio ficticio')
+  await page.getByRole('button',{name:'Guardar servicios'}).click()
+  await page.getByText('Configuración guardada.').waitFor()
+  await page.getByRole('link',{name:'Abrir catálogo del local'}).click()
+  await page.getByText('Corte clásico',{exact:true}).waitFor()
 } finally {await browser.close()}
 await send(ana,'account/logout',204,{})
 await send(replay,'contexts',401)
@@ -87,3 +107,10 @@ await send(sol,'contexts',401)
 await login(ana,'sol',reset.password)
 for (const api of [ana,leo,sol,replay,mail]) await api.dispose()
 process.stdout.write('PASS Identity, recovery, memberships, RLS, audit and features\n')
+const enrollment = execute(['api','dotnet','SaaS.Api.dll','--provision-platform',email('plataforma')],password+'\n')
+const authenticator = enrollment.split(/\r?\n/).find(line => /^[A-Z2-7]{20,}$/.test(line))
+assert.ok(authenticator)
+sql(readFileSync('tests/Integration/demo-business.sql'))
+execFileSync(process.execPath,['src/frontend/business.mjs'],{
+  stdio:'inherit',env:{...process.env,DEMO_TEST_PASSWORD:password,DEMO_TEST_AUTHENTICATOR:authenticator}
+})

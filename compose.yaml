@@ -10,6 +10,7 @@ services:
       - ./infrastructure/database/init.sql:/docker-entrypoint-initdb.d/10-role.sql:ro
       - ./infrastructure/database/020-security.sql:/docker-entrypoint-initdb.d/20-security.sql:ro
       - ./infrastructure/database/021-security-integrity.sql:/docker-entrypoint-initdb.d/21-security-integrity.sql:ro
+      - ./infrastructure/database/030-business.sql:/docker-entrypoint-initdb.d/30-business.sql:ro
     healthcheck:
       test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres", "-d", "saas"]
       interval: 3s

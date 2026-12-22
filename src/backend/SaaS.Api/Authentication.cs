@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.EntityFrameworkCore;
 using System.Net.Mail;
+using System.Security.Claims;
 
 using Login = Microsoft.AspNetCore.Identity.SignInManager<Microsoft.AspNetCore.Identity.IdentityUser>;
 using Users = Microsoft.AspNetCore.Identity.UserManager<Microsoft.AspNetCore.Identity.IdentityUser>;
@@ -10,6 +11,7 @@ using Users = Microsoft.AspNetCore.Identity.UserManager<Microsoft.AspNetCore.Ide
 public record Credentials(string Email, string Password);
 public record Recovery(string Email);
 public record Reset(string Email, string Code, string Password);
+public record AuthenticatorCode(string Code);
 
 public static class Authentication
 {
@@ -41,7 +43,17 @@ public static class Authentication
                 context.ShouldRenew = false;
             };
         });
-        services.Configure<SecurityStampValidatorOptions>(o => o.ValidationInterval = TimeSpan.Zero);
+        services.Configure<SecurityStampValidatorOptions>(o =>
+        {
+            o.ValidationInterval = TimeSpan.Zero;
+            o.OnRefreshingPrincipal = context =>
+            {
+                if (context.CurrentPrincipal?.HasClaim("amr", "mfa") == true
+                    && context.NewPrincipal?.Identity is ClaimsIdentity identity)
+                    identity.AddClaim(new Claim("amr", "mfa"));
+                return Task.CompletedTask;
+            };
+        });
         services.Configure<DataProtectionTokenProviderOptions>(o => o.TokenLifespan = TimeSpan.FromMinutes(15));
         services.AddAntiforgery(o =>
         {
@@ -83,6 +95,14 @@ public static class Authentication
         {
             if (!Valid(input.Email) || input.Password is not { Length: > 0 and <= 256 }) return Results.BadRequest();
             var result = await login.PasswordSignInAsync(input.Email, input.Password, false, true);
+            if (result.RequiresTwoFactor) return Results.Accepted();
+            return result.Succeeded ? Results.NoContent() : Results.Unauthorized();
+        }).AllowAnonymous();
+        account.MapPost("/verify", async (AuthenticatorCode input, Login login) =>
+        {
+            if (input.Code is not { Length: 6 } || input.Code.Any(c => !char.IsAsciiDigit(c)))
+                return Results.BadRequest();
+            var result = await login.TwoFactorAuthenticatorSignInAsync(input.Code, false, false);
             return result.Succeeded ? Results.NoContent() : Results.Unauthorized();
         }).AllowAnonymous();
         account.MapPost("/logout", async (HttpContext http, Users users, Login login) =>
@@ -115,19 +135,29 @@ public static class Authentication
                 ? Results.NoContent() : Results.BadRequest();
         }).AllowAnonymous();
         Access.Map(api);
+        BusinessConfiguration.MapOnboarding(api);
+        PlatformConfiguration.Map(api);
     }
 
     private static bool Valid(string email) => email is { Length: <= 254 }
         && MailAddress.TryCreate(email, out var parsed) && parsed.Address == email;
 
-    public static async Task Provision(IServiceProvider services, string email)
+    public static async Task Provision(IServiceProvider services, string email, bool platform = false)
     {
         using var scope = services.CreateScope();
         var users = scope.ServiceProvider.GetRequiredService<Users>();
         var password = await Console.In.ReadLineAsync();
+        var user = new IdentityUser(email) { Email = email, EmailConfirmed = true };
         if (!Valid(email) || !email.EndsWith("@example.invalid", StringComparison.Ordinal)
             || password is not { Length: >= 12 and <= 256 }
-            || !(await users.CreateAsync(new IdentityUser(email) { Email = email, EmailConfirmed = true }, password)).Succeeded)
+            || !(await users.CreateAsync(user, password)).Succeeded)
             throw new InvalidOperationException("Cuenta ficticia no creada");
+        if (platform)
+        {
+            if (!(await users.ResetAuthenticatorKeyAsync(user)).Succeeded
+                || !(await users.SetTwoFactorEnabledAsync(user, true)).Succeeded)
+                throw new InvalidOperationException("No se pudo activar el autenticador.");
+            Console.WriteLine(await users.GetAuthenticatorKeyAsync(user));
+        }
     }
 }

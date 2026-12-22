@@ -19,9 +19,9 @@ builder.Services.AddDbContext<DbContext>((services, options) =>
 });
 
 var app = builder.Build();
-if (args is ["--provision", var email])
+if (args is [("--provision" or "--provision-platform"), var email])
 {
-    await Authentication.Provision(app.Services, email);
+    await Authentication.Provision(app.Services, email, args[0] == "--provision-platform");
     return;
 }
 app.Use(async (context, next) =>
@@ -47,6 +47,15 @@ if (IPAddress.TryParse(app.Configuration["TrustedProxyAddress"], out var trusted
     });
 }
 app.MapSecurity();
+app.MapGet("/api/catalog/{tenant:guid}/{branch:guid}", async (Guid tenant, Guid branch, HttpContext http,
+    DbContext database, IConfiguration flags, CancellationToken ct) =>
+{
+    if (!http.Request.IsHttps || !flags.GetValue("Features:directory", true)) return Results.NotFound();
+    var catalog = await database.Database.SqlQuery<string?>($"""
+        SELECT public_catalog({tenant},{branch})::text AS "Value"
+        """).SingleAsync(ct);
+    return catalog is null ? Results.NotFound() : Results.Content(catalog, "application/json");
+});
 app.MapOpenApi("/api/openapi/{documentName}.json");
 app.MapGet("/api/health/live", () => new Health("ok"));
 app.MapGet("/api/health/ready", async (DbContext database, CancellationToken cancellation) =>
@@ -58,7 +67,7 @@ app.MapGet("/api/health/ready", async (DbContext database, CancellationToken can
         await connection.OpenAsync(cancellation);
         await using var command = connection.CreateCommand();
         command.CommandTimeout = 3;
-        command.CommandText = "SELECT EXISTS (SELECT FROM public.security_schema WHERE version = 21)";
+        command.CommandText = "SELECT count(*) = 2 FROM public.security_schema WHERE version IN (21, 30)";
         ready = await command.ExecuteScalarAsync(cancellation) is true;
     }
     catch (DbException)

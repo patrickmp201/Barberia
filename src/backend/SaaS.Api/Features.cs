@@ -31,14 +31,18 @@ public sealed class Features
         foreach (var key in definitions.Keys) Validate(key);
     }
 
-    public string[] Resolve(Guid branch, Grant[] rights, string[] permissions, IConfiguration flags)
+    public static bool Supports(string feature, bool local) =>
+        Catalog.definitions.TryGetValue(feature, out var capability) && (!local || capability.Local);
+
+    public string[] Resolve(Guid branch, Grant[] rights, string[] permissions, IConfiguration flags,
+        string[]? disabled = null)
     {
         bool Enabled(string key)
         {
             var capability = definitions[key];
             Guid? scope = capability.Local ? branch : null;
             var matches = rights.Where(r => r.Feature == key && (r.BranchId == null || r.BranchId == scope)).ToArray();
-            return flags.GetValue($"Features:{key}", true)
+            return flags.GetValue($"Features:{key}", true) && !(disabled?.Contains(key) ?? false)
                 && rights.Any(r => r.BranchId == scope && r.Feature == "*" && r.Effect == "coverage")
                 && matches.Any(r => r.Effect == "grant")
                 && !matches.Any(r => r.Effect is "exclude" or "disabled")

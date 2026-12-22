@@ -25,3 +25,29 @@ button:focus-visible { outline: 3px solid #182230; outline-offset: 3px; }
 .security summary { padding: .8rem 0; cursor: pointer; font-weight: 600; }
 .secondary { color: #175cd3; background: transparent; margin-top: .6rem; }
 .security :focus-visible { outline: 3px solid #182230; outline-offset: 2px; }
+.workspace { max-width: 72rem; margin: 32px auto; }
+.workspace header { margin-bottom: 16px; }
+.workspace .security > fieldset > form { max-width: 28rem; }
+.configuration { display: grid; grid-template-columns: minmax(11rem, 1fr) minmax(0, 4fr); gap: 24px;
+  margin: 24px 0; padding-top: 16px; border-top: 1px solid #d5dbe5; }
+.configuration h2 { margin: 0 0 12px; font-size: 20px; }
+.configuration nav { border-right: 1px solid #d5dbe5; padding-right: 12px; }
+.configuration .section-link { width: 100%; background: white; color: #182230; text-align: left; min-height: 44px; }
+.configuration .section-link[aria-current="page"] { background: #edf4ff; color: #175cd3; }
+.configuration .section-link:hover { background: #f6f7f9; }
+.config-content form { max-width: 36rem; }
+.config-list { border-bottom: 1px solid #d5dbe5; margin-bottom: 16px; }
+.theme-preview { padding: 16px; border: 1px solid #d5dbe5; border-radius: 6px; background: #fff; color: #182230; }
+.theme-preview[data-dark="true"] { background: #182230; color: #fff; }
+.theme-preview[data-accent="blue"] { border-top: 4px solid #175cd3; }
+.theme-preview[data-accent="forest"] { border-top: 4px solid #14735b; }
+.theme-preview[data-accent="plum"] { border-top: 4px solid #854a90; }
+.catalog-image { display: block; height: auto; width: min(100%, 200px); border-radius: 6px; }
+.public-items { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: 16px; }
+.public-items li { display: grid; gap: 8px; border-top: 1px solid #d5dbe5; padding-top: 12px; }
+@media (max-width: 42rem) {
+  .workspace { margin: 0 auto; }
+  .configuration { grid-template-columns: 1fr; gap: 16px; }
+  .configuration nav { border-right: 0; border-bottom: 1px solid #d5dbe5; padding: 0 0 12px; }
+  .configuration .section-link { width: auto; display: inline-block; }
+}
