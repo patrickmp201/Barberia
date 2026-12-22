@@ -1,6 +1,6 @@
-# Sistema de diseño · Propuesta 1.3
+# Sistema de diseño · Arquitectura 1.3
 
-Fase 0, pendiente de aprobación. Aplicar el [ADR-002](../adr/ADR-002.md) a una interfaz móvil y de escritorio compartida. El objetivo es que recepción identifique el siguiente turno, cobre y detecte incidencias sin recorrer varias pantallas.
+Alcance técnico aprobado. Implementar por fases autorizadas. Aplicar el [ADR-002](../adr/ADR-002.md) a una interfaz móvil y de escritorio compartida. El objetivo es que recepción identifique el siguiente turno, cobre y detecte incidencias sin recorrer varias pantallas.
 
 ## Fundamentos visuales propuestos
 

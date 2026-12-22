@@ -1,6 +1,6 @@
 # Impacto transversal del ADR-015 y revisión técnica y comercial
 
-**21 de diciembre de 2026 · Propuesta 1.3 · Fase 0 · Pendiente de aprobación**
+**21 de diciembre de 2026 · Arquitectura 1.3 · Aprobación técnica · Fase 1**
 
 Sobre la revisión 1.2 se precisan doce ADR. Se conservan ADR-006, ADR-008 y ADR-011 porque los contratos REST, la exclusión de reservas y el repositorio común continúan cubriendo el alcance. A1 y A2 representan locales del mismo negocio. Los números de dependencia remiten a ADR relacionados, sin imponer dependencias de código.
 
@@ -39,15 +39,15 @@ Sobre la revisión 1.2 se precisan doce ADR. Se conservan ADR-006, ADR-008 y ADR
 | [Fases](../plan/fases.md) | Reestimar MVP integral en 13–20 semanas | Billing llega después del MVP | FUN-01 a FUN-08 | Bloquear demo o habilitar por defecto | Ensayar transición sin ampliar acceso |
 | [Infraestructura](../operacion/infraestructura.md) | Aislar entornos y reconciliar restauraciones | Una copia puede preceder a una baja | 010, 012 | Reactivar conexiones revocadas | Mantener trabajos detenidos ante discrepancia |
 | [Pruebas](../operacion/calidad.md) | Probar venta mixta, temas y pagos aislados | Existen múltiples rutas de acceso | 003, 004, 015 | Falso positivo en interfaz | Contrastar API, trabajos, portal y PWA |
-| [Índice general](../README.md) | Registrar versión y revisión | Distinguir cambios de aprobaciones | Fase 0 | Asumir autorización | Casillas pendientes y matriz accesible |
-| [Registro ADR](../adr/README.md) | Enlazar impacto y conservar numeración | Mantener trazabilidad | 001–015 | Estado contradictorio | Quince encabezados propuestos y enlazados |
+| [Índice general](../README.md) | Registrar versión y revisión | Distinguir cambios de aprobaciones | Fase 1 | Asumir autorización | Aprobación técnica y pendientes comerciales separados |
+| [Registro ADR](../adr/README.md) | Enlazar impacto y conservar numeración | Mantener trazabilidad | 001–015 | Estado contradictorio | Quince encabezados aceptados técnicamente y enlazados |
 | [Sistema de diseño](../producto/design-system.md) | Definir componentes y temas | Un portal por establecimiento | 002, 014 | Inaccesibilidad | Validar ambos temas a 360 px con teclado |
 | [AGENTS](../../AGENTS.md) | Exigir reglas de ADR-015 | Mantener controles en cambios futuros | 015 | Omisión en procesos | Revisar aislamiento, auditoría y pruebas en cada entrega |
-| [README raíz](../../README.md) | Publicar guía local de lectura | Fijar alcance documental | Fase 0 | Confundir propuesta con entrega | Enlazar versión y pendientes |
+| [README raíz](../../README.md) | Publicar guía local de lectura | Fijar alcance de infraestructura | Fase 1 | Confundir propuesta con entrega | Enlazar versión y pendientes |
 
 ## Registro de revisión
 
 - 1.1 — Borrador inicial de capacidades y seis historias FUN.
 - 1.2 — Revisión transversal previa a aprobación. Se precisan el origen provisional de los derechos, la conciliación con Billing, el alcance de las excepciones y la conservación de efectos históricos. Se mantienen los límites de negocio, el motor único, el cobro por sucursal y la entrega común.
 - 1.3 — MVP integral, diseño visual, separación de proveedores y nueva estimación. Se mantienen las tecnologías propuestas. Los criterios corresponden a la fase de cada funcionalidad.
-- La revisión documental comprueba correspondencia entre reglas, contratos, datos y planificación. Los criterios de comportamiento son pruebas futuras. Registrar evidencias en [fases](../plan/fases.md). Quedan abiertos precios, comisiones sobre adicionales, retención y estimaciones. No hay aprobación registrada.
+- La revisión documental comprueba correspondencia entre reglas, contratos, datos y planificación. Los criterios de comportamiento son pruebas futuras. Registrar evidencias en [fases](../plan/fases.md). Quedan abiertos precios, comisiones sobre adicionales, retención y estimaciones. [Aprobación técnica registrada](README.md) por el propietario el 2026-12-21. Solo Fase 1 autorizada.

@@ -1,6 +1,12 @@
 # Registro de decisiones arquitectónicas
 
-Las 15 decisiones están propuestas y pendientes de aprobación. La fuente de estado individual es el encabezado de cada ADR.
+## Aprobación técnica 1.3
+
+**Fecha** — 2026-12-21, Lima. **Responsable** — Propietario del proyecto. **Referencia** — Instrucción expresa en esta sesión «Apruebo la arquitectura técnica propuesta en la versión 1.3, incluyendo las decisiones arquitectónicas ADR-001 al ADR-015 y el alcance funcional del MVP».
+
+Aceptación técnica de los quince ADR y del alcance P0. La orden «Autorizo iniciar exclusivamente la Fase 1: infraestructura técnica» limita la ejecución a infraestructura local, pruebas y configuración de CI. La Fase 2 requiere aprobación nueva. No publicar, contratar servicios ni usar datos reales.
+
+Las condiciones comerciales, precios, comisiones, retención y estimaciones siguen configurables y pendientes de validación comercial. En ADR-005 y ADR-013 se acepta el soporte técnico de las reglas y su trazabilidad, sin fijar la unidad comercial ni los importes.
 
 - [ADR-001 · Monolito modular](ADR-001.md)
 - [ADR-002 · React y TypeScript](ADR-002.md)

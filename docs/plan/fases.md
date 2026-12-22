@@ -2,7 +2,7 @@
 
 ## Fase 0 · Arquitectura y aprobación
 
-Única fase actual. Documentación previa a implementación. Falta autorización expresa del propietario. Al cerrar cada fase registrar fecha, versión, historias, pruebas, evidencia, incidencias y decisión de avance en este archivo. Ninguna prueba está ejecutada.
+Cerrada el 2026-12-21 por [aprobación técnica del propietario](../adr/README.md) sobre la versión 1.3 y el alcance P0. La autorización de ejecución se limita a la Fase 1. Condiciones comerciales, precios, comisiones, retención y estimaciones pendientes de validación. Registrar al cierre de cada fase versión, historias, evidencias, riesgos y decisión de avance.
 
 Propuesta 1.3 para un desarrollador full stack dedicado, fases consecutivas con pruebas y documentación incluidas. Contar desde la autorización. Las semanas son rangos de planificación sin velocidad medida. Excluyen esperas de aprobación, certificaciones e integraciones reales.
 
@@ -15,18 +15,26 @@ Propuesta 1.3 para un desarrollador full stack dedicado, fases consecutivas con 
 
 Secuencia del [backlog](backlog.md) por fase. 1 TEC, 2 AUT y FUN-01, 3 NEG, INV-01, SAA-10, FUN-02 y FUN-07, 4 AGE y publicación del portal, 5 COL, 6 CRM, POS, INV-02 a INV-05 y CAJ, 7 REP y FUN-03. Completar solo P0 hasta aquí. En 8 abordar pendientes operativos P1, FUN-04 y EXT-01. En 9 abordar SAA y FUN comerciales P1. Reservar P2 y P3 para 10.
 
-- [ ] Revisar los 15 ADR, la matriz, alcance, presupuesto y calendario con el propietario. Registrar decisiones expresas antes de iniciar.
+- [x] Aprobación técnica de los 15 ADR y del MVP registrada. No se aprueban gastos ni calendario.
 
-## Fase 1 · Infraestructura técnica
+## Fase 1 · Infraestructura técnica · Actual
 
 Estimación en semanas — 1–2
 
 - [ ] Levantar el entorno completo con Docker Compose
-- [ ] Comunicar React con API
+- [x] Comunicar React con API
 - [ ] Conservar datos al reiniciar contenedores
-- [ ] Comprobar salud de la API
-- [ ] Ejecutar pruebas automáticamente
+- [x] Comprobar salud de la API
+- [x] Ejecutar pruebas automatizadas localmente. El flujo remoto está configurado sin ejecución en GitHub
 - [ ] Reproducir entorno desde la documentación
+
+### Evidencias del 2026-12-21 · Arquitectura 1.3
+
+La [auditoría de cierre](cierre-fase-01.md) confirmó tres criterios, dos bloqueados y uno parcial. Quedan pendientes la reproducción desde un checkout limpio y las pruebas con Docker Engine.
+
+Implementación local de TEC-01 a TEC-09 en feature/phase-1-infrastructure. [Instrucciones y contrato HTTP](../../README.md) y [pruebas](../operacion/calidad.md). Compilación Release, 2 pruebas xUnit, 4 Vitest, ESLint, TypeScript, Vite y recorrido Edge correctos. El reinicio de PostgreSQL nativo conservó el dato ficticio. La configuración de Compose pasó la validación estática. Caddy y Vite superaron el recorrido nativo por separado. actionlint validó el flujo de CI.
+
+Aceptación parcial. Windows requiere reinicio tras habilitar WSL y Virtual Machine Platform (DISM 3010). Con autorización del propietario se instaló el paquete oficial WSL 3.0.5.0 y se configuró WSL 2 como predeterminado, ambos comandos con salida 0. Sin reinicio automático ni instalación de una distribución Linux. Falta el motor Docker Linux. Pendientes el arranque de las imágenes, la persistencia en volumen Docker y la reproducción integral de Compose mediante scripts/Test-Compose.ps1. No se ejecutó GitHub Actions ni se publicó el repositorio. Mantener esta fase abierta y detenerse antes de Fase 2 hasta aprobación expresa.
 
 ## Fase 2 · Seguridad y multi-tenant
 
