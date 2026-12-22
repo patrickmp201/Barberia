@@ -13,8 +13,8 @@ Windows 10 x64, compilación 19045. Git 2.56.1 y WinGet 1.30.320 disponibles. Si
 | Frontend | ESLint, TypeScript estricto, Vite y 4/4 pruebas Vitest correctas |
 | PostgreSQL | Clúster efímero local con autenticación SCRAM. Rol sin superusuario, BYPASSRLS ni creación de bases o roles. Dato 42 conservado tras reinicio. Servidor detenido al terminar |
 | Navegador | Edge sin interfaz a 360 px, Vite y compilación estática con Caddy 2.11.9 hacia API real, estado disponible, fallo 503 simulado y recuperación tras reintento |
-| Compose | config --quiet válido con perfil de correo. Sin motor disponible para levantar contenedores ni comprobar el volumen |
-| CI | Archivo local sin publicación. Ejecución remota pendiente |
+| Compose | Perfil mail validado estáticamente. Pila principal y Edge correctos. PostgreSQL conservó 42 al cambiar de contenedor sobre pgdata |
+| CI | actionlint correcto. Restauración con auditoría NuGet directa y transitiva, advertencias como errores. Ejecución remota pendiente |
 
 El entorno aislado impidió la conexión del ejecutor inicial de xUnit. La repetición fuera de ese aislamiento pasó. La comprobación de rol técnico no cubre RLS ni autenticación empresarial. Los siguientes escenarios se reservan para sus fases autorizadas.
 

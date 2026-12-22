@@ -17,24 +17,22 @@ Secuencia del [backlog](backlog.md) por fase. 1 TEC, 2 AUT y FUN-01, 3 NEG, INV-
 
 - [x] Aprobación técnica de los 15 ADR y del MVP registrada. No se aprueban gastos ni calendario.
 
-## Fase 1 · Infraestructura técnica · Actual
+## Fase 1 · Infraestructura técnica · Cierre técnico local
 
 Estimación en semanas — 1–2
 
-- [ ] Levantar el entorno completo con Docker Compose
+- [x] Levantar el entorno completo con Docker Compose
 - [x] Comunicar React con API
-- [ ] Conservar datos al reiniciar contenedores
+- [x] Conservar datos al reiniciar contenedores
 - [x] Comprobar salud de la API
 - [x] Ejecutar pruebas automatizadas localmente. El flujo remoto está configurado sin ejecución en GitHub
-- [ ] Reproducir entorno desde la documentación
+- [x] Reproducir entorno desde la documentación
 
 ### Evidencias del 2026-12-21 · Arquitectura 1.3
 
-La [auditoría de cierre](cierre-fase-01.md) confirmó tres criterios, dos bloqueados y uno parcial. Quedan pendientes la reproducción desde un checkout limpio y las pruebas con Docker Engine.
+La [auditoría de cierre](cierre-fase-01.md) acredita los seis criterios de TEC-01 a TEC-09. Se reprodujeron la compilación, las pruebas y el recorrido Compose desde un checkout limpio. PostgreSQL conservó el dato tras recrear el contenedor. Ver [instrucciones](../../README.md) y [pruebas](../operacion/calidad.md).
 
-Implementación local de TEC-01 a TEC-09 en feature/phase-1-infrastructure. [Instrucciones y contrato HTTP](../../README.md) y [pruebas](../operacion/calidad.md). Compilación Release, 2 pruebas xUnit, 4 Vitest, ESLint, TypeScript, Vite y recorrido Edge correctos. El reinicio de PostgreSQL nativo conservó el dato ficticio. La configuración de Compose pasó la validación estática. Caddy y Vite superaron el recorrido nativo por separado. actionlint validó el flujo de CI.
-
-Aceptación parcial. Windows requiere reinicio tras habilitar WSL y Virtual Machine Platform (DISM 3010). Con autorización del propietario se instaló el paquete oficial WSL 3.0.5.0 y se configuró WSL 2 como predeterminado, ambos comandos con salida 0. Sin reinicio automático ni instalación de una distribución Linux. Falta el motor Docker Linux. Pendientes el arranque de las imágenes, la persistencia en volumen Docker y la reproducción integral de Compose mediante scripts/Test-Compose.ps1. No se ejecutó GitHub Actions ni se publicó el repositorio. Mantener esta fase abierta y detenerse antes de Fase 2 hasta aprobación expresa.
+GitHub Actions se validó localmente. No se publicó ni se inició la Fase 2, que requiere autorización expresa.
 
 ## Fase 2 · Seguridad y multi-tenant
 

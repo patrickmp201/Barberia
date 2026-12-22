@@ -26,7 +26,8 @@ jobs:
           node-version: "24"
       - name: API
         run: |
-          dotnet restore src/backend/SaaS.slnx --locked-mode
+          dotnet restore src/backend/SaaS.slnx --locked-mode -p:NuGetAudit=true -p:NuGetAuditMode=all -warnaserror
+          dotnet list src/backend/SaaS.slnx package --vulnerable --include-transitive --no-restore
           dotnet build src/backend/SaaS.slnx -c Release --no-restore -warnaserror
           dotnet test src/backend/SaaS.slnx -c Release --no-build
       - name: React

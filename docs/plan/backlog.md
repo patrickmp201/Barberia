@@ -17,7 +17,7 @@ INV-01 pertenece al catálogo de productos de la fase 3 y precede a la publicaci
 - [x] TEC-02 · P0 · Configurar solución ASP.NET Core
 - [x] TEC-03 · P0 · Configurar React y TypeScript
 - [x] TEC-04 · P0 · Configurar PostgreSQL
-- [ ] TEC-05 · P0 · Configurar Docker Compose · Configuración validada, ejecución y persistencia en contenedor pendientes
+- [x] TEC-05 · P0 · Configurar Docker Compose · Arranque y persistencia tras recreación verificados
 - [x] TEC-06 · P0 · Configurar GitHub Actions · Flujo local, sin ejecución remota
 - [x] TEC-07 · P0 · Manejo global de errores
 - [x] TEC-08 · P0 · Logging y auditoría base · Trazas HTTP con identificador, ruta y estado. Auditoría de negocio diferida

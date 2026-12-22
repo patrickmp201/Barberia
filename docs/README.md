@@ -6,7 +6,7 @@ El primer objetivo es demostrar a una barbería una jornada completa, desde la r
 
 ### Estado de verificación
 
-La base nativa Windows superó la comprobación local. El arranque de contenedores y su persistencia siguen pendientes de motor Docker tras reiniciar Windows. Consultar [criterios de Fase 1](plan/fases.md) antes de autorizar otra fase.
+Fase 1 verificada localmente en Windows y Docker desde un checkout limpio. Los seis [criterios de aceptación](plan/fases.md) se cumplen. Fase 2 sin autorización.
 
 ## MVP integral aprobado · P0
 

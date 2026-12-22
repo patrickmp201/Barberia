@@ -4,9 +4,9 @@
 
 Ver [ejecución y pruebas](../../README.md). El servicio web integra Caddy y los archivos de React. La API y PostgreSQL no publican puertos en Compose. PostgreSQL 18 conserva el clúster en un volumen sobre /var/lib/postgresql y crea el rol limitado saas_app en el primer arranque. Mailpit es opcional. El HTTP local está limitado a loopback sin datos privados. Antes de exponer un entorno se requiere HTTPS y aprobación separada. El flujo CI configurado solo verifica, sin publicación automática.
 
-### Validación pendiente en Windows
+### Validación en Windows
 
-El 2026-12-21 se habilitaron las características de WSL y máquina virtual sin reinicio automático. El paquete WSL 3.0.5.0 quedó instalado con la versión 2 como predeterminada. Tras el reinicio manual comprobar `wsl --status`, `docker version` y `docker compose version`. El paquete de WSL no incluye Docker Engine. Se requiere un motor Linux local y CLI con Compose antes de ejecutar la prueba de contenedores. No se contrató ningún servicio ni se instaló Docker Desktop.
+El 2026-12-21, tras el reinicio manual, se verificaron WSL 2 con docker-desktop, Docker Desktop 4.103.0, Engine 29.10.2 para Linux y Compose 5.8.1. Ver [prueba de persistencia](../plan/cierre-fase-01.md).
 
 ## Desarrollo, pruebas, demo y producción
 

@@ -10,7 +10,7 @@ El propietario autorizó exclusivamente la Fase 1 el 2026-12-21. Las [reglas](AG
 
 ## Ejecución local con Compose
 
-Pendiente de verificación en contenedores en este equipo. Se requiere reiniciar Windows y disponer de un motor Docker Linux. El binario independiente de Compose solo permite validar la configuración sin el motor.
+Comprobar que `docker version` muestra un servidor Linux y que `docker compose version` responde. En Windows con WSL, verificar también `wsl --status`.
 
 Desde la raíz en PowerShell, con Docker Engine para Linux y el complemento Compose. Generar .env solo si falta. Guardarlo fuera del control de versiones. El volumen conserva las contraseñas iniciales, por lo que sustituir el archivo no rota credenciales existentes.
 
@@ -56,5 +56,5 @@ El script crea un clúster ficticio independiente en .local por ejecución, rein
 - GET /api/health/live devuelve 200 con estado ok si responde el proceso.
 - GET /api/health/ready devuelve 200 con estado ok o 503 con estado unavailable según la conexión mediante EF Core y Npgsql.
 - GET /api/openapi/v1.json expone el contrato inicial. El consumidor web interpreta el campo status y permite reintentar. No hay migraciones de negocio ni contratos anteriores.
-- Con el puerto 8080 libre, Docker Compose, .env, Node, dependencias frontend y Edge, ejecutar `powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File scripts/Test-Compose.ps1`. Usa un proyecto aleatorio, reinicia PostgreSQL, verifica el dato y el navegador y elimina exclusivamente el volumen de esa prueba.
-- [CI](.github/workflows/ci.yml) configura compilación, pruebas, auditoría npm y verificación Compose con Chrome. Sin publicación ni despliegue. Para validar localmente el flujo y el proxy, usar `actionlint .github/workflows/ci.yml` y `caddy validate --config src/frontend/Caddyfile --adapter caddyfile`. Consultar [evidencias y límites](docs/plan/fases.md).
+- Con el puerto 8080 libre, Docker Compose, .env, Node, dependencias frontend y Edge, ejecutar `powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File scripts/Test-Compose.ps1`. Usa un proyecto aleatorio, recrea PostgreSQL con el mismo volumen, comprueba que cambió el ID del contenedor y que se conserva el valor 42, prueba el navegador y elimina exclusivamente el volumen de esa prueba.
+- [CI](.github/workflows/ci.yml) configura compilación, pruebas, auditorías npm y NuGet (incluidas dependencias transitivas) y verificación Compose con Chrome. Sin publicación ni despliegue. Para validar localmente el flujo y el proxy, usar `actionlint .github/workflows/ci.yml` y `caddy validate --config src/frontend/Caddyfile --adapter caddyfile`. Consultar [evidencias y límites](docs/plan/fases.md).
