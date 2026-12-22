@@ -16,9 +16,11 @@ Marfil utiliza #795B34 como acento de texto y controles para mejorar el contrast
 
 ## Tipografía
 
+- La variante inicial usa Teko 500 para titulares en mayúsculas, Montserrat 500/600 para navegación y controles, y Roboto 400/500 para texto.
+- La selección se inspira en las fuentes declaradas por [The Barber Company](https://thebarbercompany.pe/). La portada de referencia usa Teko en titulares y Montserrat en acciones.
 - Cormorant Garamond, pesos 500 y 600, para marca y títulos.
 - Inter, pesos 400, 500 y 600, para navegación, controles y texto.
-- Ambas familias se sirven localmente mediante Fontsource. Son aproximaciones a las referencias visuales.
+- Las familias se sirven localmente mediante Fontsource. Editorial y contemporánea siguen disponibles para comparar.
 - Estilos permite comparar Cormorant Garamond editorial con titulares en Inter contemporánea. El cambio se aplica a la vista completa.
 
 ## Componentes

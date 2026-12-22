@@ -13,7 +13,7 @@ type Modal = 'login' | 'panel' | 'style' | null
 
 export function Studio() {
   const [theme, setTheme] = useState<Theme>('noir')
-  const [typeface, setTypeface] = useState<'editorial' | 'moderna'>('editorial')
+  const [typeface, setTypeface] = useState<'barber' | 'editorial' | 'moderna'>('barber')
   const [menu, setMenu] = useState(false)
   const [modal, setModal] = useState<Modal>(null)
   const [service, setService] = useState(0)
@@ -145,6 +145,7 @@ export function Studio() {
               </button>)}
             </div></fieldset>
             <fieldset className="style-group"><legend>Tipografía</legend><div className="type-choices">
+              <button aria-pressed={typeface === 'barber'} onClick={() => setTypeface('barber')}><span className="type-sample barber-sample">Aa</span><b>Barbería clásica</b><small>Teko · Montserrat</small></button>
               <button aria-pressed={typeface === 'editorial'} onClick={() => setTypeface('editorial')}><span className="type-sample serif-sample">Aa</span><b>Editorial</b><small>Cormorant Garamond</small></button>
               <button aria-pressed={typeface === 'moderna'} onClick={() => setTypeface('moderna')}><span className="type-sample modern-sample">Aa</span><b>Contemporánea</b><small>Inter</small></button>
             </div></fieldset>
