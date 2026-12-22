@@ -18,6 +18,8 @@ Las 15 decisiones están propuestas y pendientes de aprobación. La fuente de es
 - [ADR-014 · Dominio configurable por rubro](ADR-014.md)
 - [ADR-015 · Gestión dinámica de funcionalidades por negocio y sucursal](ADR-015.md)
 
+La [matriz de impacto del ADR-015](impacto-015.md) registra la revisión 1.3 y los criterios pendientes de comprobación.
+
 ## Procedimiento
 
 Asignar el siguiente número libre y documentar contexto, alternativas, propuesta, consecuencias y verificación. Tras decisión expresa registrar estado (aceptado o rechazado), fecha, responsable, alcance y referencia a la aprobación. Actualizar este resumen y los documentos afectados. Si cambia una decisión aceptada, crear otro ADR y marcar el previo como sustituido con enlaces recíprocos. Conservar el historial.

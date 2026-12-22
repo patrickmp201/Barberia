@@ -31,3 +31,13 @@ Fase 0. Solo se autoriza documentación Markdown. Esperar aprobación explícita
 - No versionar secretos, credenciales, datos reales ni respaldos. Usar datos ficticios en pruebas y demo. Evitar datos sensibles en logs, errores y caché PWA. Aplicar HTTPS, cookies seguras, CSRF, límites de solicitudes y mínimo privilegio.
 - Añadir pruebas negativas de permisos y acceso cruzado para cada recurso protegido. Usar PostgreSQL real para integración, concurrencia y RLS. Probar reintentos, reversión y fallos parciales en operaciones críticas. Añadir pruebas de regresión con cada corrección.
 - Antes de producción verificar restauración, gestión de secretos, privacidad, observabilidad y autorización de despliegue. Escalar al propietario cualquier riesgo de exposición o pérdida de datos.
+
+## Reglas obligatorias de trabajo para el [ADR-015](docs/adr/ADR-015.md)
+
+Aplicar estas restricciones al diseño y a cualquier implementación futura autorizada. La propuesta 1.3 y los ADR siguen pendientes. No contratar infraestructura ni servicios de pago sin aprobación expresa.
+
+- Mantener un único producto y catálogo de claves estables. Prohibir bifurcaciones por cliente. Separar derechos contratados, flags técnicos, permisos del actor y ajustes del módulo. Las plantillas y los flags nunca conceden derechos.
+- Resolver en servidor ámbito, vigencia, exclusiones, cobertura, dependencias transitivas y autorización por recurso. Denegar ante ausencia o error. Validar los mismos límites en API, portal, SignalR, exportaciones, procesos y reintentos. En frontend renovar las acciones al cambiar de contexto.
+- Validar esquemas, rechazar ciclos y evitar escrituras con revisiones obsoletas. Auditar actor, ámbito, motivo, diferencias sin secretos, fecha y revisión en la misma transacción. Conservar historia al desactivar y exigir permiso específico para continuidad y reversión idempotente.
+- Aislar credenciales por entorno, tenant, proveedor y local aplicable. Separar las de plataforma. Usar referencias protegidas y rotación auditable. Nunca devolver valores al frontend ni guardarlos en logs o colas.
+- Probar automáticamente acceso cruzado y denegación por cada control, concurrencia de reservas, consistencia de caja y stock, reintentos y bajas. Exigir pruebas funcionales e integración con PostgreSQL real. Usar exclusivamente datos ficticios en la primera demostración.

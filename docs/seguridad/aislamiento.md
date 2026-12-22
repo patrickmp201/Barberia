@@ -57,6 +57,14 @@ Cada acción opcional requiere permiso independiente. Para continuidad exigir re
 
 El servidor selecciona la referencia de integración y comprueba su pertenencia antes de solicitar el secreto. Invalidar el vínculo anterior al rotar y comprobar que trabajos pendientes obtienen únicamente la versión vigente. La administración de flags globales requiere permiso de plataforma separado del permiso de editar un destino empresarial.
 
+### Catálogo público, panel y proveedores
+
+P0 exige MFA al superadministrador. Separar lectura de negocios, edición de derechos y apagado técnico. Probar que una sesión de plataforma no consulta caja ni fichas de clientes. Los permisos de inventario distinguen consulta, movimientos y ajuste con motivo. El permiso de venta solo permite el descuento de existencias asociado a esa operación.
+
+Validar tamaño, tipo real y dimensiones de fotografías. Retirar metadatos privados y rechazar contenido ejecutable. Separar borradores y objetos publicados por ámbito. El portal devuelve solo oferta local visible y disponible, sin costes, saldos internos, márgenes o contactos privados.
+
+En integraciones futuras verificar la autenticidad del evento según proveedor y resolver propósito y cuenta desde el vínculo interno. Rechazar cuentas ajenas, importes discordantes y referencias de otra operación. Mantener independientes los secretos de Billing y los de cada negocio. Verificar autorización de mensajería antes de enviar y revocar trabajos pendientes al retirar el consentimiento.
+
 ## Registro de riesgos
 
 | Riesgo | Impacto | Mitigación y comprobación |
@@ -64,4 +72,24 @@ El servidor selecciona la referencia de integración y comprueba su pertenencia 
 | Filtración entre empresas | Crítico | Capas de aislamiento y pruebas cruzadas |
 | Reservas duplicadas | Crítico | Exclusión temporal y concurrencia |
 | Doble cobro | Crítico | Idempotencia, unicidad y reintentos |
-| Pérdida de información | Crítico | C
+| Pérdida de información | Crítico | Copias externas y restauración ensayada |
+| Concesión residual tras baja | Alto | Revalidar revisión, ámbito y vencimiento al ejecutar |
+| Credencial de otro negocio | Crítico | Comprobar vínculo y probar rotación y denegación cruzada |
+| Abuso administrativo | Crítico | MFA, privilegio mínimo y auditoría |
+| Manipulación de caja | Alto | Autorización y reversión trazable |
+| Reservas falsas | Alto | Límites y verificación configurable |
+| Comisión incorrecta | Alto | Versionado e historial |
+| Exposición de datos personales | Alto | Minimización y acceso restringido |
+| Agenda desactualizada | Alto | Fuente central, refresco y alertas |
+| Inventario inconsistente | Alto | Transacciones y validación concurrente |
+| Caída de infraestructura gratuita | Alto | Limitar a demostración |
+| Dependencia de proveedores | Medio | Adaptadores y contenedores |
+| Crecimiento del alcance | Alto | Prioridades y aceptación por fase |
+| Margen insuficiente | Alto | Simular descuentos, comisiones y costes reales antes de fijar tarifas |
+| Confusión entre cobros SaaS y POS | Crítico | Separar cuentas, eventos y conciliaciones por propósito |
+| Complejidad prematura | Alto | Modularidad y dependencias justificadas |
+| Baja adopción | Alto | Flujos rápidos y validación en campo |
+
+## Pendientes antes del piloto real
+
+Validar en Perú privacidad, avisos, consentimiento para comunicaciones, retención, eliminación, responsabilidades de plataforma y negocio, proveedores, tributación y comprobantes. Separar el registro de venta interna de la futura emisión electrónica SUNAT. La revisión normativa sigue pendiente.

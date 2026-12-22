@@ -2,6 +2,15 @@
 
 Todos los elementos están pendientes. P0 cubre el MVP, P1 el piloto y comercialización, P2 el crecimiento y P3 la expansión tributaria. Marcar completados con referencia a evidencia en [fases](fases.md). Los prefijos conservan la numeración original. CRM y POS corresponden a la épica 6, CAJ y REP a la 7.
 
+| Prioridad | Historias | Entrega propuesta |
+|---|---:|---|
+| P0 | 70 | MVP integral y demo con datos ficticios |
+| P1 | 19 | Piloto, gestión comercial y conciliación |
+| P2 | 9 | Crecimiento, despliegues progresivos e integraciones |
+| P3 | 1 | Facturación electrónica SUNAT |
+
+INV-01 pertenece al catálogo de productos de la fase 3 y precede a la publicación de NEG-09. INV-02 a INV-05 cubren movimientos y alertas en la fase 6.
+
 ## Fundamentos
 
 - [ ] TEC-01 · P0 · Preparar repositorio y herramientas
@@ -35,6 +44,9 @@ Todos los elementos están pendientes. P0 cubre el MVP, P1 el piloto y comercial
 - [ ] NEG-06 · P0 · Configurar precios y duraciones
 - [ ] NEG-07 · P0 · Configurar comisiones
 - [ ] NEG-08 · P0 · Personalizar página pública
+
+- [ ] NEG-09 · P0 · Publicar catálogo local de productos y servicios con precios, fotos y visibilidad
+- [ ] NEG-10 · P0 · Aplicar marca, tema y componentes accesibles del [sistema de diseño](../producto/design-system.md)
 
 ## Agenda y reservas
 
@@ -73,7 +85,7 @@ Todos los elementos están pendientes. P0 cubre el MVP, P1 el piloto y comercial
 - [ ] POS-03 · P0 · Pagos mixtos
 - [ ] POS-04 · P0 · Calcular comisiones
 - [ ] POS-05 · P0 · Anular con autorización
-- [ ] POS-06 · P1 · Vender productos
+- [ ] POS-06 · P0 · Vender productos solos o junto con servicios
 - [ ] POS-07 · P1 · Descuentos avanzados
 
 ## Caja
@@ -94,11 +106,11 @@ Todos los elementos están pendientes. P0 cubre el MVP, P1 el piloto y comercial
 
 ## Inventario
 
-- [ ] INV-01 · P1 · Registrar productos
-- [ ] INV-02 · P1 · Registrar entradas y salidas
-- [ ] INV-03 · P1 · Descontar existencias por venta
-- [ ] INV-04 · P1 · Alertar sobre stock mínimo
-- [ ] INV-05 · P1 · Ajustes auditados
+- [ ] INV-01 · P0 · Registrar productos
+- [ ] INV-02 · P0 · Registrar entradas y salidas
+- [ ] INV-03 · P0 · Descontar existencias por venta
+- [ ] INV-04 · P0 · Alertar sobre stock mínimo
+- [ ] INV-05 · P0 · Ajustes auditados
 - [ ] INV-06 · P2 · Transferencias entre sucursales
 
 ## Funcionalidades por ámbito · [ADR-015](../adr/ADR-015.md)
@@ -106,9 +118,13 @@ Todos los elementos están pendientes. P0 cubre el MVP, P1 el piloto y comercial
 - [ ] FUN-01 · P0 · Resolver catálogo, dependencias y derechos por negocio y local con aislamiento y auditoría
 - [ ] FUN-02 · P0 · Validar configuración independiente y aplicar capacidades y permisos en servidor y frontend
 - [ ] FUN-03 · P0 · Probar baja, conservación, reversión y reactivación
-- [ ] FUN-04 · P1 · Controlar despliegues progresivos y aislar secretos antes de integrar proveedores
+- [ ] FUN-04 · P1 · Aislar, rotar y revocar secretos antes de conectar proveedores
 - [ ] FUN-05 · P1 · Administrar planes versionados, adicionales, acuerdos y derechos desde el panel SaaS
-- [ ] FUN-06 · P1 · Previsualizar, auditar y revertir ajustes y flags por ámbito desde el panel
+- [ ] FUN-06 · P1 · Gestionar revisiones comerciales y previsualizar cambios masivos desde el panel
+- [ ] FUN-07 · P0 · Gestionar catálogo, derechos manuales, ajustes y apagado técnico binario con historial y reversión
+- [ ] FUN-08 · P2 · Desplegar por porcentaje, cohorte y variante con reversión controlada
+
+FUN-01 acompaña AUT-05 a AUT-08 y cubre orígenes provisionales. FUN-02 aplica a cada flujo desde NEG y AGE. FUN-03 verifica POS-05 y se amplía con INV-03. FUN-04 precede a EXT-01 y a cualquier integración real. FUN-05 aporta a SAA-01 a SAA-04 la migración desde el piloto, las versiones y los cargos separados. SAA-07 solo considera cuotas base elegibles. FUN-07 usa SAA-10. FUN-06 amplía ese panel con SAA-09. FUN-08 extiende el control binario. Ver [aceptación por fase](fases.md).
 
 ## Administración SaaS
 
@@ -122,13 +138,17 @@ Todos los elementos están pendientes. P0 cubre el MVP, P1 el piloto y comercial
 - [ ] SAA-08 · P1 · Registrar liquidaciones
 - [ ] SAA-09 · P1 · Dashboard de plataforma
 
+- [ ] SAA-10 · P0 · Superadministrar negocios y locales con MFA, alcance explícito y bitácora
+- [ ] SAA-11 · P1 · Versionar precios, descuentos, prueba, gracia, condiciones y comisiones comerciales
+
 ## Crecimiento
 
-- [ ] EXT-01 · P1 · Recordatorios de reservas
+- [ ] EXT-01 · P1 · Recordatorios de reservas por correo con proveedor simulado
 - [ ] EXT-02 · P2 · Programa de puntos
 - [ ] EXT-03 · P2 · Campañas de fidelización
 - [ ] EXT-04 · P2 · Dominios personalizados
 - [ ] EXT-05 · P2 · Recursos físicos reservables
 - [ ] EXT-06 · P2 · Nuevos rubros
-- [ ] EXT-07 · P2 · Pagos automáticos
+- [ ] EXT-07 · P2 · Integrar pasarelas separadas para cuotas SaaS y ventas del local
 - [ ] EXT-08 · P3 · Facturación electrónica SUNAT
+- [ ] EXT-09 · P2 · Integrar WhatsApp y correo real con consentimiento y aislamiento

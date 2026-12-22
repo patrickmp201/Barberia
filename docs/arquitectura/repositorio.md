@@ -15,7 +15,7 @@ service-business-saas/
 │   │   ├── SaaS.Api/{Configuration,Middleware,Program.cs}
 │   │   ├── BuildingBlocks/{Domain,Application,Persistence,MultiTenancy,Security}
 │   │   └── Modules/
-│   │       ├── Identity, Tenancy, Features, Workforce, Catalog
+│   │       ├── Identity, Tenancy, Features, PlatformAdmin, Workforce, Catalog
 │   │       ├── Scheduling, Customers, Sales, Inventory
 │   │       ├── Cash, Reporting, Billing, Partners
 │   │       └── Loyalty, Notifications, Audit
@@ -51,10 +51,10 @@ Proteger main si lo permite el plan. Ramas cortas como feature/authentication, f
 | Versión tentativa | Entregable |
 |---|---|
 | v0.1.0 | Infraestructura y seguridad base |
-| v0.2.0 | Negocios, trabajadores y servicios |
+| v0.2.0 | Negocios, oferta, trabajadores y panel básico |
 | v0.3.0 | Agenda y portal público |
 | v0.4.0 | Cola y atenciones |
-| v0.5.0 | Ventas, caja y dashboard |
-| v0.6.0 | MVP demostrable |
+| v0.5.0 | Ventas, inventario básico y caja |
+| v0.6.0 | MVP integral con dashboard y PWA |
 | v0.9.0 | Piloto comercial |
 | v1.0.0 | Primera versión comercial |

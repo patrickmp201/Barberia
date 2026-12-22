@@ -28,7 +28,33 @@ xUnit para reglas, cálculos y arquitectura. Testcontainers con PostgreSQL real 
 | Retirar agenda con recordatorios en cola | Detener envíos y conservar reservas. Rechazar dependencias cíclicas |
 | Suspensión o apagado con sesión abierta | Bloquear reservas públicas nuevas, trabajos y emisiones afectadas aun con vista antigua |
 | Baja de inventario y anulación repetida | Compensar una sola vez y conservar el historial al reactivar |
-| Dos administradores editan la misma revisión | Confirmar un cambio con auditoría y rechazar el obsoleto. Fallo de auditoría revierte el cambio |
+| Dos administradores editan la misma revisión | Confirmar un cambio con auditoría y rechazar el obsoleto con 409. Fallo de auditoría revierte el cambio |
+| Cambio A1 a A2 con respuesta tardía y reconexión | Descartar A1 y renovar capacidades sin usar caché privada |
+| Fin exacto de gracia con adicional empresarial | Denegar en A1 desde el límite UTC y conservar A2 |
+| Revocar portal entre consulta y confirmación | Ninguna ocupación nueva y las citas previas siguen bloqueando la cola |
+| P2 · Misma cohorte en dos instancias y flag de variante | Resultado estable con la misma semilla. Fuera de cohorte usar versión estable o denegar si falta |
+| Evaluador inaccesible o sin sesión en ruta privada | 503 o 401 respectivamente sin efectos. Probar también 403 en ámbito propio y 404 en ajeno |
+| Rotar secreto de A y solicitarlo desde B | Denegar a B, usar versión vigente en A y verificar ausencia de valores en logs, colas y auditoría |
+| Restaurar copia anterior a una baja | Bloquear trabajos hasta conciliar con fuentes vigentes |
+| Migrar piloto con discrepancia o fallo parcial | Conservar estado previo sin ampliación. Reintentar con equivalencia y un solo origen activo |
+| P1 · Conciliar adicional, cuota gratuita y cuotas pagadas de dos locales de un referido | Cero comisiones por adicional o cuota gratuita y una sola por cliente elegible en el mes |
+| Cambiar plantilla de rubro y publicar otro plan | Mantener permisos, derechos y precios históricos hasta cambio contractual expreso |
+
+## Aceptación por entrega propuesta
+
+| Prioridad | Prueba | Resultado exigido |
+|---|---|---|
+| P0 | Playwright con dos perfiles de marca, teclado, zoom y móvil de 360 px | Contraste válido en ambos temas, catálogo correcto y ausencia de borradores o costes privados |
+| P0 | Repetir venta mixta con saldo tres y mínimo dos | Un cobro, saldo dos, alerta, caja y comisión conciliadas |
+| P0 | Fallar después de descontar stock y competir por la última unidad en PostgreSQL | Fallo sin efectos parciales, atención finalizada intacta y máximo una venta confirmada de la última unidad |
+| P0 | Ajustar stock ajeno y publicar un medio de otro tenant | Denegación en API y base de datos, sin exposición en portal |
+| P0 | Cambiar flag binario, ajuste y permiso por separado con sesión abierta | Cada restricción se aplica al ejecutar y la auditoría identifica al responsable sin secretos |
+| P0 | Repetir el guion comercial con datos ficticios y sin proveedores externos | Completar jornada, consultar historial y reconciliar cierre e indicadores |
+| P1 | Cambiar prueba, descuento y tarifa tras emitir cuota | Mantener importes originales y aplicar vigencia solo a periodos correspondientes |
+| P2 | Repetir evento de pago y cruzar cuentas de plataforma y negocio | Un efecto en el registro correcto. Rechazar evento ajeno sin activar suscripción ni modificar caja |
+| P2–P3 | Retirar consentimiento y simular fallo del proveedor fiscal | Detener mensajes pendientes y conservar la venta sin duplicar la emisión al reintentar |
+
+Automatizar reglas, integración y recorridos críticos. Complementar con revisión manual de foco, lector de pantalla y tiempos de interacción. Registrar evidencias por fase. Los escenarios de proveedores reales se ejecutarán solo tras autorización.
 
 ## Objetivos iniciales sin medir
 

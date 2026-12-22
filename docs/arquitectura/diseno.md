@@ -44,7 +44,8 @@ Fijar versiones concretas tras aprobar y comprobar compatibilidad.
 | P0 | Reporting, Audit | Indicadores, consultas y trazabilidad |
 | P0 | PublicPortal | Perfil público, catálogo y reservas mediante contratos de módulos |
 | P0 | Features | Catálogo, derechos, configuración, dependencias y evaluación de despliegues |
-| P1 | Inventory | Existencias y movimientos |
+| P0 | Inventory | Entradas, salidas, ajustes, mínimos y compensaciones por local |
+| P0 | PlatformAdmin | Panel básico que coordina Tenancy, Features y Audit por contrato |
 | P1 | Billing, Partners | Cuotas SaaS, cobros, referidos y liquidaciones |
 | P1 | Notifications | Comunicaciones y recordatorios |
 | P2 | Loyalty | Fidelización |
@@ -56,9 +57,24 @@ Agrupar por casos de uso, por ejemplo crear reserva, consultar disponibilidad, r
 
 Consultas por contratos internos. Una operación financiera puede coordinar varios módulos en una única transacción PostgreSQL. Finalizar una atención permite crear una venta pendiente. Al cobrar, validar importes, registrar venta y pagos, aplicar movimientos de caja, comisiones e inventario cuando proceda. Ante error revertir el conjunto. Publicar actualizaciones de dashboard y avisos después de confirmar. Usar eventos de dominio para tareas secundarias. Preservar la operación al reintentar tras una respuesta perdida.
 
+En P0 registrar productos antes de publicar la oferta. Al vender un producto controlado exigir inventario habilitado y saldo disponible. Bloquear esa línea si se desactiva el módulo. Las ventas independientes de servicios siguen disponibles con sus propios permisos. Emitir alertas internas de mínimo después de confirmar el movimiento.
+
+## Límites de integración propuestos
+
+| Propósito | Responsable | Registro y conciliación |
+|---|---|---|
+| Cuota SaaS o adicional | Billing | Plataforma como beneficiaria, cuenta de plataforma, contrato y ámbito facturado. No impacta la caja del local |
+| Venta a cliente final | Sales y Cash | Establecimiento como beneficiario, cuenta del negocio y pagos de venta. No activa suscripciones |
+| Documento electrónico | ElectronicInvoicing | Referencia a la venta del emisor y estado fiscal independiente del pago |
+| WhatsApp y correo | Notifications | Plantilla, destinatario autorizado, consentimiento y resultado por canal y negocio |
+
+Definir contratos internos de solicitud, consulta de estado y recepción de resultado por propósito. Resolver adaptador, parámetros validados y referencia de credencial por entorno, ámbito y proveedor. Separar las cuentas recaudadoras de plataforma de las configuradas por los negocios. Verificar origen y correspondencia de cuenta, operación, importe y moneda antes de conciliar pagos. Deduplicar eventos y solicitudes. Registrar pendientes en PostgreSQL y procesarlos tras confirmar sin mantener abierta una transacción durante llamadas externas.
+
+En P0 registrar cobros de ventas manualmente y simular proveedores. En P1 registrar cuotas y probar correo local. Reservar pasarelas y mensajería real para P2 y SUNAT para P3. Mantener el monolito, Compose y la pila propuesta sin introducir colas o servicios distribuidos en el MVP.
+
 ## Funcionalidades dinámicas propuestas
 
-Según el [ADR-015](../adr/ADR-015.md), Features es dueño de las reglas y sus revisiones. Billing controla precios y contratos. Al cambiar una contratación, coordinar en la misma transacción la actualización de derechos por contrato y revisión, idempotente ante reintentos. Identity mantiene permisos independientes. Cada módulo declara claves para sus acciones y valida su propio esquema de ajustes. Combinar valores por defecto, negocio y sucursal solo en campos delegables, sin relajar bloqueos superiores. Las plantillas de rubro aportan valores iniciales.
+Según el [ADR-015](../adr/ADR-015.md), Features es dueño de las reglas y sus revisiones. Desde P1 Billing controla precios y contratos SaaS. Catalog mantiene los precios operativos. En P0 usar el catálogo central de funcionalidades, concesiones manuales, ajustes y flags binarios. Reservar cohortes y variantes para P2. Al cambiar una contratación, coordinar en la misma transacción la actualización de derechos por contrato y revisión, idempotente ante reintentos. Identity mantiene permisos independientes. Cada módulo declara claves para sus acciones y valida su propio esquema de ajustes. Combinar valores por defecto, negocio y sucursal solo en campos delegables, sin relajar bloqueos superiores. Las plantillas de rubro aportan valores iniciales.
 
 El contrato interno de evaluación recibe clave, contexto verificado e instante del servidor y devuelve disponibilidad, motivo interno, revisión y próxima caducidad. Application combina la decisión con autorización antes de ejecutar. En escrituras críticas serializar el control de revisión con los cambios de política. Invalidar vistas tras confirmar y reevaluar al vencer la vigencia.
 
