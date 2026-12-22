@@ -2,9 +2,12 @@ services:
   postgres:
     environment:
       PORTAL_DB_PASSWORD: ${PORTAL_DB_PASSWORD:?Definir contraseña local independiente para el portal}
+      NODE_DB_PASSWORD: ${NODE_DB_PASSWORD:?Definir contraseña local independiente para Next.js}
     volumes:
       - ./infrastructure/database/031-next-portal.sql:/docker-entrypoint-initdb.d/31-next-portal.sql:ro
       - ./infrastructure/database/enable-portal-role.sql:/docker-entrypoint-initdb.d/32-enable-portal-role.sql:ro
+      - ./infrastructure/database/032-next-private.sql:/docker-entrypoint-initdb.d/33-next-private.sql:ro
+      - ./infrastructure/database/enable-node-role.sql:/docker-entrypoint-initdb.d/34-enable-node-role.sql:ro
   api:
     environment:
       Features__directory: "${DIRECTORY_ENABLED:-true}"
@@ -21,6 +24,7 @@ services:
     environment:
       PORTAL_DB_HOST: postgres
       PORTAL_DB_PASSWORD: ${PORTAL_DB_PASSWORD:?Definir contraseña local independiente para el portal}
+      NODE_DB_PASSWORD: ${NODE_DB_PASSWORD:?Definir contraseña local independiente para Next.js}
       DIRECTORY_ENABLED: "${DIRECTORY_ENABLED:-true}"
     networks:
       - default

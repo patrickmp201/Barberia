@@ -67,6 +67,8 @@ export function Security({ accessPage = false }: { accessPage?: boolean }) {
   const [notice,setNotice] = useState('')
   const [refresh,setRefresh] = useState(0)
   const [onboarding,setOnboarding] = useState(false)
+  const [mfaEnabled,setMfaEnabled] = useState(false)
+  const [mfaSecret,setMfaSecret] = useState('')
   const openedScope = useRef(false)
 
   useEffect(() => {
@@ -99,6 +101,14 @@ export function Security({ accessPage = false }: { accessPage?: boolean }) {
       if (current) setOnboarding(record(value) && value.allowed === true)
     }).catch(() => { if (current) setOnboarding(false) })
     return () => { current = false }
+  },[contexts])
+
+  useEffect(() => {
+    if (!contexts) return
+    let active = true
+    request('mfa/status').then(value => { if (active && record(value)) setMfaEnabled(value.enabled === true) })
+      .catch(() => { if (active) setMfaEnabled(false) })
+    return () => { active = false }
   },[contexts])
 
   function clear() {
@@ -209,10 +219,32 @@ export function Security({ accessPage = false }: { accessPage?: boolean }) {
         </details>}
         {contexts.length === 0 && <p>Sin locales operativos asignados.</p>}
         {contexts.length > 0 && !selected && !busy && <div className="workspace-empty">Selecciona una sucursal para abrir su configuración.</div>}
+        <details className="access-panel">
+          <summary>Autenticación de dos factores</summary>
+          <p>{mfaEnabled ? 'El autenticador protege las acciones sensibles.' : 'Activa un autenticador antes de gestionar el alta empresarial.'}</p>
+          {!mfaEnabled ? <>
+            <button type="button" className="secondary" onClick={() => void run(async () => {
+              const value = await request('mfa/enroll', {})
+              if (!record(value) || typeof value.secret !== 'string') throw Error()
+              setMfaSecret(value.secret)
+            })}>Preparar autenticador</button>
+            {mfaSecret && <form onSubmit={event => {
+              event.preventDefault(); const data = new FormData(event.currentTarget)
+              void run(async () => { await request('mfa/confirm',{code:data.get('code')}); setMfaEnabled(true); setMfaSecret('') })
+            }}><p>Clave de configuración: <code>{mfaSecret}</code></p>
+              <label>Código de seis dígitos<input name="code" inputMode="numeric" pattern="[0-9]{6}" required /></label>
+              <button>Confirmar autenticador</button></form>}
+          </> : <form onSubmit={event => {
+            event.preventDefault(); const data = new FormData(event.currentTarget)
+            void run(async () => { await request('mfa/disable',{code:data.get('code')}); setMfaEnabled(false); setContexts(undefined); router.replace('/acceso') })
+          }}><label>Código actual para desactivar<input name="code" inputMode="numeric" pattern="[0-9]{6}" required /></label>
+            <button className="secondary">Desactivar y volver a iniciar sesión</button></form>}
+        </details>
         {selected && <p className="scope-capabilities">{features.map(f => label(labels,f)).join(' · ') || 'Sin funciones disponibles.'}</p>}
         {selected && members && features.includes('directory') && <Configuration key={'configuration:' + selected}
           scope={selected} schedule={features.includes('schedule')} request={request}
           onBranchCreated={() => setRefresh(value => value + 1)} />}
+        {selected && members && features.includes('directory') && <Publication scope={selected} request={request} />}
         {members && <details className="access-panel" key={'members:' + selected}>
           <summary>Administrar accesos</summary>
           {members.map(m => <p key={m.email}>{m.email} · {label(roles,m.role)} · {m.active ? 'Activo' : 'Inactivo'}</p>)}
@@ -238,4 +270,29 @@ export function Security({ accessPage = false }: { accessPage?: boolean }) {
       </>}
     </fieldset>
   </section>
+}
+
+function Publication({scope,request}:{scope:string,request:(path:string,data?:object)=>Promise<unknown>}) {
+  const [value,setValue]=useState<Record<string,unknown>>({})
+  const [message,setMessage]=useState('')
+  useEffect(()=>{let live=true;request(scope+'/publication').then(result=>{if(live&&record(result))setValue(result)}).catch(()=>{if(live)setMessage('No se pudo consultar la publicación.')});return()=>{live=false}},[scope,request])
+  return <details className="access-panel"><summary>Publicación del portal</summary>
+    <form onSubmit={event=>{event.preventDefault();const data=new FormData(event.currentTarget);void request(scope+'/publication',{
+      slug:data.get('slug'),locationSlug:data.get('locationSlug'),published:data.has('published'),showProducts:data.has('showProducts'),
+      palette:data.get('palette'),picture:data.get('picture'),workers:[...data.getAll('workers')],reason:data.get('reason')
+    }).then(()=>setMessage('Publicación guardada.')).catch(()=>setMessage('No se pudo guardar; revisa derechos, nombres y selección de trabajadores.'))}}>
+      <label>Nombre del enlace<input name="slug" defaultValue={String(value.slug??'')} required maxLength={60} pattern="[a-z0-9]+(-[a-z0-9]+)*" /></label>
+      <label>Nombre de esta sucursal<input name="locationSlug" defaultValue={String(value.locationSlug??'')} required maxLength={60} pattern="[a-z0-9]+(-[a-z0-9]+)*" /></label>
+      <label><input name="published" type="checkbox" defaultChecked={value.published===true}/> Publicada</label>
+      <label><input name="showProducts" type="checkbox" defaultChecked={value.showProducts===true}/> Mostrar productos</label>
+      <label>Tema<select name="palette" defaultValue={String(value.palette??'noir')}><option value="noir">Negro</option><option value="copper">Cobre</option><option value="ivory">Marfil</option></select></label>
+      <label>Fotografía<select name="picture" defaultValue={String(value.picture??'studio-hero')}><option value="studio-hero">Portada</option><option value="studio-services">Servicios</option></select></label>
+      <fieldset><legend>Profesionales publicados</legend>{Array.isArray(value.workerOptions) && value.workerOptions.map(worker=>record(worker)
+        && typeof worker.id==='string' && typeof worker.name==='string' ? <label key={worker.id}>
+          <input type="checkbox" name="workers" value={worker.id} defaultChecked={Array.isArray(value.workers)&&value.workers.includes(worker.id)} /> {worker.name}
+        </label> : null)}</fieldset>
+      <label>Motivo<input name="reason" required maxLength={160}/></label>
+      <button>Guardar publicación</button><p role="status">{message}</p>
+    </form>
+  </details>
 }

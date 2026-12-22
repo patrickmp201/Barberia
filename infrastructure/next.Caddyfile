@@ -14,10 +14,14 @@ https://localhost:9443 {
 		X-Content-Type-Options nosniff
 		Referrer-Policy no-referrer
 	}
-	@legacyApi path /api/security/* /api/health/* /api/catalog/* /api/openapi/*
+	@legacyApi path /api/health/* /api/catalog/* /api/openapi/*
 	handle @legacyApi {
 		header Cache-Control "no-store"
 		reverse_proxy api:8080
+	}
+	handle /api/security/* {
+		header Cache-Control "no-store"
+		reverse_proxy next:3000
 	}
 	handle /catalog/* {
 		header Content-Security-Policy "default-src 'self'; img-src 'self' data:; frame-ancestors 'none'; base-uri 'none'"

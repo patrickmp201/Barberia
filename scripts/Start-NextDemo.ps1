@@ -9,6 +9,7 @@ if (!(Test-Path -LiteralPath $envFile)) {
         "POSTGRES_PASSWORD=$([guid]::NewGuid().ToString('N'))"
         "APP_DB_PASSWORD=$([guid]::NewGuid().ToString('N'))"
         "PORTAL_DB_PASSWORD=$([guid]::NewGuid().ToString('N'))"
+        "NODE_DB_PASSWORD=$([guid]::NewGuid().ToString('N'))"
         'TRUSTED_PROXY_SUBNET=10.213.17.0/28'
         'TRUSTED_PROXY_DYNAMIC_RANGE=10.213.17.8/29'
         'TRUSTED_PROXY_ADDRESS=10.213.17.2'
@@ -26,6 +27,12 @@ function Apply-DemoSql([string]$Path) {
     if ($LASTEXITCODE) { throw "No se pudo aplicar $Path" }
 }
 try {
+    Invoke-NextStack up -d --wait postgres
+    $schema = Invoke-NextStack exec -T postgres psql -XAt -U postgres -d saas -v ON_ERROR_STOP=1 -c 'SELECT coalesce(max(version),0) FROM security_schema'
+    if ([int]$schema -lt 32) {
+        Apply-DemoSql 'infrastructure/database/032-next-private.sql'
+        Apply-DemoSql 'infrastructure/database/enable-node-role-on-existing.sql'
+    }
     Invoke-NextStack up -d --build --wait
     $existing = Invoke-NextStack exec -T postgres psql -XAt -U postgres -d saas -v ON_ERROR_STOP=1 -c 'SELECT count(*) FROM tenant'
     if ($existing -ne '0') {
