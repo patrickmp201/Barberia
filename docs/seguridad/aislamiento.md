@@ -1,5 +1,9 @@
 # Aislamiento, permisos y riesgo
 
+## Controles implementados
+
+Consultar el [contrato de seguridad, roles y verificación](../plan/cierre-fase-02.md). En esta fase solo el propietario puede administrar membresías de sus locales. Los roles de negocio carecen de permisos para emitir derechos. La matriz funcional posterior es una propuesta para módulos futuros.
+
 ## Ámbito
 
 Tenant representa la empresa, Branch un local, User una identidad global, Membership su relación activa con un negocio, Worker un trabajador con cuenta opcional y Customer un cliente de la empresa. Un propietario puede pertenecer a varias empresas. Compartir clientes, identidad corporativa, trabajadores y servicios dentro del negocio. Asignar personal, precios, horarios, inventario, reservas, caja y suscripción por sucursal. Consolidar reportes solo con autorización.

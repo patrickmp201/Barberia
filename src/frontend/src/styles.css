@@ -14,3 +14,14 @@ button { padding: .7rem 1rem; font: inherit; font-weight: 600; background: #175c
 button:disabled { background: #475467; }
 button:focus-visible { outline: 3px solid #182230; outline-offset: 3px; }
 @media (max-width: 30rem) { button { width: 100%; } main { margin: 1rem auto; } }
+
+.security { margin-bottom: 1rem; overflow-wrap: anywhere; }
+.security fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.security label { display: block; margin: .8rem 0; font-weight: 600; }
+.security input:not([type=checkbox]), .security select {
+  display: block; width: 100%; box-sizing: border-box; padding: .65rem;
+  font: inherit; font-weight: 400; border: 1px solid #667085; border-radius: 6px; margin-top: .25rem;
+}
+.security summary { padding: .8rem 0; cursor: pointer; font-weight: 600; }
+.secondary { color: #175cd3; background: transparent; margin-top: .6rem; }
+.security :focus-visible { outline: 3px solid #182230; outline-offset: 2px; }

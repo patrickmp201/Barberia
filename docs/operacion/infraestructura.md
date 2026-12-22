@@ -1,6 +1,8 @@
 # Entornos, entrega y recuperación
 
-## Estado de Fase 1
+## Estado de Fase 2
+
+Caddy expone HTTPS en localhost:8443 con CA interna. El puerto HTTP 8080 queda para diagnóstico. InternalCaddy solo se activa en la red interna de Compose y confía en el protocolo reenviado por el proxy. No publicar directamente la API. Usar el perfil mail para recuperación simulada. Ver [migración y restricciones locales](../plan/cierre-fase-02.md).
 
 Ver [ejecución y pruebas](../../README.md). El servicio web integra Caddy y los archivos de React. La API y PostgreSQL no publican puertos en Compose. PostgreSQL 18 conserva el clúster en un volumen sobre /var/lib/postgresql y crea el rol limitado saas_app en el primer arranque. Mailpit es opcional. El HTTP local está limitado a loopback sin datos privados. Antes de exponer un entorno se requiere HTTPS y aprobación separada. El flujo CI configurado solo verifica, sin publicación automática.
 

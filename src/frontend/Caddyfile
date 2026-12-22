@@ -1,8 +1,9 @@
 {
 	admin off
+	auto_https disable_redirects
 }
 
-{$LISTEN_ADDRESS::8080} {
+(site) {
 	bind {$BIND_ADDRESS:0.0.0.0}
 	header {
 		X-Content-Type-Options nosniff
@@ -18,4 +19,14 @@
 		try_files {path} /index.html
 		file_server
 	}
+}
+
+{$LISTEN_ADDRESS::8080} {
+	respond /api/security/* 403
+	import site
+}
+
+https://localhost:8443 {
+	tls internal
+	import site
 }

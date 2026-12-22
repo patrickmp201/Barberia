@@ -2,7 +2,7 @@
 
 ## Fase 0 · Arquitectura y aprobación
 
-Cerrada el 2026-12-21 por [aprobación técnica del propietario](../adr/README.md) sobre la versión 1.3 y el alcance P0. La autorización de ejecución se limita a la Fase 1. Condiciones comerciales, precios, comisiones, retención y estimaciones pendientes de validación. Registrar al cierre de cada fase versión, historias, evidencias, riesgos y decisión de avance.
+Cerrada el 2026-12-21 por [aprobación técnica del propietario](../adr/README.md) sobre la versión 1.3 y el alcance P0. La autorización inicial se amplió hasta la Fase 2. Condiciones comerciales, precios, comisiones, retención y estimaciones pendientes de validación. Registrar al cierre de cada fase versión, historias, evidencias, riesgos y decisión de avance.
 
 Propuesta 1.3 para un desarrollador full stack dedicado, fases consecutivas con pruebas y documentación incluidas. Contar desde la autorización. Las semanas son rangos de planificación sin velocidad medida. Excluyen esperas de aprobación, certificaciones e integraciones reales.
 
@@ -32,20 +32,22 @@ Estimación en semanas — 1–2
 
 La [auditoría de cierre](cierre-fase-01.md) acredita los seis criterios de TEC-01 a TEC-09. Se reprodujeron la compilación, las pruebas y el recorrido Compose desde un checkout limpio. PostgreSQL conservó el dato tras recrear el contenedor. Ver [instrucciones](../../README.md) y [pruebas](../operacion/calidad.md).
 
-GitHub Actions se validó localmente. No se publicó ni se inició la Fase 2, que requiere autorización expresa.
+GitHub Actions se validó localmente. El propietario aprobó el cierre y autorizó la Fase 2 el 2026-12-21.
 
 ## Fase 2 · Seguridad y multi-tenant
 
+[Verificación local de AUT-01 a AUT-08 y FUN-01](cierre-fase-02.md) del 2026-12-21 y revisión focalizada del 2026-12-22. Pendiente de aceptación del propietario. Detenerse antes de Fase 3.
+
 Estimación en semanas — 2–3
 
-- [ ] FUN-01 · Probar dos tenants, herencia, exclusiones, ciclos y auditoría con coberturas ficticias de prueba y caducidad explícita sin depender de Billing
-- [ ] Crear dos negocios independientes
-- [ ] Iniciar y cerrar sesión
-- [ ] Limitar acceso a negocios y sucursales autorizados
-- [ ] Denegar recursos ajenos aunque cambie el identificador
-- [ ] Restringir filas mediante PostgreSQL
-- [ ] Automatizar pruebas de lectura y escritura cruzadas
-- [ ] Restringir acciones sensibles por permisos
+- [x] FUN-01 · Probar dos tenants, herencia, exclusiones, ciclos y auditoría con coberturas ficticias de prueba y caducidad explícita sin depender de Billing
+- [x] Crear dos negocios independientes
+- [x] Iniciar y cerrar sesión
+- [x] Limitar acceso a negocios y sucursales autorizados
+- [x] Denegar recursos ajenos aunque cambie el identificador
+- [x] Restringir filas mediante PostgreSQL
+- [x] Automatizar pruebas de lectura y escritura cruzadas
+- [x] Restringir acciones sensibles por permisos
 
 ## Fase 3 · Configuración empresarial
 

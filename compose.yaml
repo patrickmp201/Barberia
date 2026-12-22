@@ -8,6 +8,8 @@ services:
     volumes:
       - pgdata:/var/lib/postgresql
       - ./infrastructure/database/init.sql:/docker-entrypoint-initdb.d/10-role.sql:ro
+      - ./infrastructure/database/020-security.sql:/docker-entrypoint-initdb.d/20-security.sql:ro
+      - ./infrastructure/database/021-security-integrity.sql:/docker-entrypoint-initdb.d/21-security-integrity.sql:ro
     healthcheck:
       test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres", "-d", "saas"]
       interval: 3s
@@ -16,14 +18,22 @@ services:
   api:
     build: ./src/backend/SaaS.Api
     environment:
+      TrustedProxyAddress: "${TRUSTED_PROXY_ADDRESS:-172.30.250.2}"
       ConnectionStrings__Database: "Host=postgres;Database=saas;Username=saas_app;Password=${APP_DB_PASSWORD:?Generar .env local};Timeout=3"
+    networks:
+      - default
+      - proxy
     depends_on:
       postgres:
         condition: service_healthy
   web:
     build: ./src/frontend
+    networks:
+      proxy:
+        ipv4_address: "${TRUSTED_PROXY_ADDRESS:-172.30.250.2}"
     ports:
       - "127.0.0.1:8080:8080"
+      - "127.0.0.1:8443:8443"
     depends_on:
       - api
   mailpit:
@@ -33,3 +43,9 @@ services:
       - "127.0.0.1:8025:8025"
 volumes:
   pgdata:
+networks:
+  proxy:
+    ipam:
+      config:
+        - subnet: "${TRUSTED_PROXY_SUBNET:-172.30.250.0/28}"
+          ip_range: "${TRUSTED_PROXY_DYNAMIC_RANGE:-172.30.250.8/29}"

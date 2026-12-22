@@ -1,8 +1,8 @@
-# Dedicated disposable Compose project. Requires port 8080 to be free.
+# Dedicated disposable Compose project. Requires ports 8080, 8443 and 8025 to be free.
 $ErrorActionPreference = 'Stop'
-$project = 'phase1' + [guid]::NewGuid().ToString('N')
+$project = 'phase2' + [guid]::NewGuid().ToString('N')
 function Invoke-Stack {
-    & docker compose -p $project @args
+    & docker compose --profile mail -p $project @args
     if ($LASTEXITCODE) { throw "Docker Compose failed ($LASTEXITCODE)" }
 }
 function Wait-Ready {
@@ -28,6 +28,8 @@ try {
     if ($value -ne '42') { throw 'Persistence failed' }
     Write-Host "Postgres $before -> $after, probe=42"
     $env:WEB_URL = 'http://127.0.0.1:8080'
+    node src/frontend/security.mjs $project
+    if ($LASTEXITCODE) { throw "Security test failed" }
     node src/frontend/smoke.mjs
     if ($LASTEXITCODE) { throw 'Browser test failed' }
 } finally {
