@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { ChevronDown, LogOut, Store, UserRound } from 'lucide-react'
 import { Configuration } from './Configuration'
 import { Platform } from './Platform'
 
@@ -39,6 +40,19 @@ export async function request(path: string, data?: object): Promise<unknown> {
 
 const path = (s: Scope) => s.tenantId + '/' + s.branchId
 
+async function loadScope(key: string) {
+  const actions = await request(key + '/actions')
+  if (!record(actions) || !Array.isArray(actions.features) || !actions.features.every(f => typeof f === 'string')
+    || !Array.isArray(actions.permissions)) throw Error()
+  let members: Member[] | undefined
+  if (actions.permissions.includes('members.manage')) {
+    const list = await request(key + '/members')
+    if (!Array.isArray(list) || !list.every(member)) throw Error()
+    members = list
+  }
+  return {features:actions.features, members}
+}
+
 export function Security() {
   const [mode, setMode] = useState<Mode>('login')
   const [contexts,setContexts] = useState<Scope[]>()
@@ -50,12 +64,23 @@ export function Security() {
   const [refresh,setRefresh] = useState(0)
   const [platform,setPlatform] = useState(false)
   const [onboarding,setOnboarding] = useState(false)
+  const openedScope = useRef(false)
 
   useEffect(() => {
     let current = true
-    request('contexts').then(value => {
+    request('contexts').then(async value => {
       if (!Array.isArray(value) || !value.every(scope)) throw Error()
-      if (current) setContexts(value)
+      if (!current) return
+      setContexts(value)
+      if (openedScope.current || !value.length) return
+      const first = value[0]
+      const key = path(first)
+      const access = await loadScope(key)
+      if (!current) return
+      openedScope.current = true
+      setFeatures(access.features)
+      setMembers(access.members)
+      setSelected(key)
     }).catch(error => {
       if (current && error.message !== '401') setNotice('No se pudo comprobar la sesión.')
     }).finally(() => { if (current) setBusy(false) })
@@ -76,34 +101,59 @@ export function Security() {
     setMembers(undefined)
     setFeatures([])
   }
-  async function run(action: () => Promise<void>) {
+  async function run(action: () => Promise<void>, failure = 'No se pudo completar la operación. Comprueba los datos y el acceso.') {
     setBusy(true)
     setNotice('')
     try { await action() }
     catch (error) {
       clear()
-      if (error instanceof Error && error.message === '401') setContexts(undefined)
-      setNotice('No se pudo completar la operación. Comprueba los datos y el acceso.')
+      if (error instanceof Error && error.message === '401') {
+        openedScope.current = false
+        setContexts(undefined)
+      }
+      setNotice(error instanceof Error && error.message === '401' ? failure : 'No se pudo completar la operación. Inténtalo de nuevo.')
     } finally {setBusy(false)}
   }
   async function select(key: string) {
     clear()
     if (!key) return
-    const actions = await request(key + '/actions')
-    if (!record(actions) || !Array.isArray(actions.features) || !actions.features.every(f => typeof f === 'string')
-      || !Array.isArray(actions.permissions)) throw Error()
-    if (actions.permissions.includes('members.manage')) {
-      const list = await request(key + '/members')
-      if (!Array.isArray(list) || !list.every(member)) throw Error()
-      setMembers(list)
-    }
-    setFeatures(actions.features)
+    const access = await loadScope(key)
+    setMembers(access.members)
+    setFeatures(access.features)
     setSelected(key)
   }
-  return <section className="security">
-    <small>ACCESO LOCAL</small>
-    <h1>{contexts ? 'Tu espacio' : titles[mode]}</h1>
-    <p role="status">{busy ? 'Comprobando…' : notice}</p>
+  const current = contexts?.find(context => path(context) === selected)
+  return <section className={contexts ? 'security workspace-session' : 'security sign-in'}>
+    {contexts ? <header className="session-bar">
+      {contexts.length ? <label className="scope-control">
+        <span className="sr-only">Negocio y sucursal</span>
+        <Store size={17} aria-hidden="true" />
+        <select value={selected} disabled={busy} onChange={e => void run(() => select(e.target.value))}>
+          <option value="">Selecciona un local</option>
+          {contexts.map(s => <option key={path(s)} value={path(s)}>{s.business} · {s.location}</option>)}
+        </select>
+      </label> : <span className="workspace-brand">Plataforma de servicios</span>}
+      <details className="profile-menu">
+        <summary aria-label="Perfil">
+          <span className="profile-icon"><UserRound size={17} aria-hidden="true" /></span>
+          <span className="profile-role">{current ? label(roles,current.role) : 'Mi cuenta'}</span>
+          <ChevronDown size={15} aria-hidden="true" />
+        </summary>
+        <div className="profile-popup">
+          <button className="secondary logout" disabled={busy} onClick={() => void run(async () => {
+            await request('account/logout',{})
+            openedScope.current = false
+            clear(); setPlatform(false); setOnboarding(false); setContexts(undefined)
+          })}><LogOut size={16} aria-hidden="true" /> Cerrar sesión</button>
+        </div>
+      </details>
+    </header> : <header className="workspace-heading">
+      <div>
+        <p className="workspace-brand"><Store size={18} aria-hidden="true" /> Plataforma de servicios</p>
+        <h1>{titles[mode]}</h1>
+      </div>
+    </header>}
+    <div className="workspace-status" role="status">{busy ? 'Comprobando…' : notice}</div>
     <fieldset disabled={busy}>
       {!contexts ? <form key={mode} onSubmit={event => {
         event.preventDefault()
@@ -120,7 +170,8 @@ export function Security() {
             setMode('reset')
             setNotice('Si la cuenta existe, recibirás un código válido durante 15 minutos.')
           } else {setMode('login'); setNotice('Contraseña actualizada. Inicia sesión.')}
-        })
+        }, mode === 'login' ? 'El correo o la contraseña no se pudieron validar. Puedes recuperar el acceso.'
+          : mode === 'verify' ? 'El código del autenticador no se pudo validar.' : undefined)
       }}>
         {mode !== 'verify' && <label>Correo<input type="email" name="email" autoComplete="username" required /></label>}
         {mode === 'verify' && <label>Código del autenticador<input name="code" inputMode="numeric"
@@ -129,7 +180,7 @@ export function Security() {
         {(mode === 'login' || mode === 'reset') && <label>Contraseña<input name="password" type="password" required
           autoComplete={mode === 'login' ? 'current-password' : 'new-password'} minLength={12} maxLength={256}/></label>}
         {mode === 'reset' && <p>Usa 12 caracteres o más, mayúsculas, minúsculas, números y símbolos.</p>}
-        <button>{titles[mode]}</button>
+        <button className="sign-in-action">{titles[mode]}</button>
         <button className="secondary" type="button" onClick={() => {
           setNotice(''); setMode(mode === 'login' ? 'recover' : 'login')
         }}>{mode === 'login' ? 'Olvidé mi contraseña' : 'Volver al inicio'}</button>
@@ -151,16 +202,13 @@ export function Security() {
             <button>Registrar negocio</button>
           </form>
         </details>}
-        {contexts.length === 0 ? <p>Sin locales operativos asignados.</p> :
-          <label>Negocio y sucursal<select value={selected} onChange={e => void run(() => select(e.target.value))}>
-            <option value="">Selecciona un local</option>
-            {contexts.map(s => <option key={path(s)} value={path(s)}>{s.business} · {s.location} · {label(roles,s.role)}</option>)}
-          </select></label>}
-        {selected && <p>{features.map(f => label(labels,f)).join(' · ') || 'Sin funciones disponibles.'}</p>}
+        {contexts.length === 0 && <p>Sin locales operativos asignados.</p>}
+        {contexts.length > 0 && !selected && !busy && <div className="workspace-empty">Selecciona una sucursal para abrir su configuración.</div>}
+        {selected && <p className="scope-capabilities">{features.map(f => label(labels,f)).join(' · ') || 'Sin funciones disponibles.'}</p>}
         {selected && members && features.includes('directory') && <Configuration key={selected}
           scope={selected} schedule={features.includes('schedule')} request={request}
           onBranchCreated={() => setRefresh(value => value + 1)} />}
-        {members && <details key={selected}>
+        {members && <details className="access-panel" key={selected}>
           <summary>Administrar accesos</summary>
           {members.map(m => <p key={m.email}>{m.email} · {label(roles,m.role)} · {m.active ? 'Activo' : 'Inactivo'}</p>)}
           <form onSubmit={event => {
@@ -182,10 +230,6 @@ export function Security() {
             <button>Guardar acceso</button>
           </form>
         </details>}
-        <button className="secondary" onClick={() => void run(async () => {
-          await request('account/logout',{})
-          clear(); setPlatform(false); setOnboarding(false); setContexts(undefined)
-        })}>Cerrar sesión</button>
       </>}
     </fieldset>
   </section>

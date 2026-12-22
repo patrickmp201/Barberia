@@ -1,4 +1,6 @@
-import { useEffect, useState, type FormEvent } from 'react'
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
+import { ArrowUpRight, Building2, CalendarClock, CheckCircle2, ChevronDown, CircleAlert, CircleDollarSign, Clock3, LayoutGrid,
+  MapPin, Package, Palette, Plus, Scissors, Store, Users, X } from 'lucide-react'
 
 const modules = {
   business: 'Negocio', location: 'Sucursales', worker: 'Trabajadores', service: 'Servicios',
@@ -9,6 +11,7 @@ const modules = {
 type Kind = keyof typeof modules
 type Values = Record<string, unknown>
 type Entry = { id: string, revision: number, active: boolean, data: Values }
+type Notice = { type: 'success' | 'error' | 'conflict', message: string }
 type Field = { key: string, label: string, type?: 'number' | 'time' | 'checkbox' | 'worker' | 'accent', min?: number, max?: number, step?: number }
 const name: Field = {key:'name', label:'Nombre'}
 const description: Field = {key:'description', label:'Descripción', max:500}
@@ -31,6 +34,69 @@ const fields: Record<Kind, Field[]> = {
   'schedule-settings': [{key:'timeIncrement',label:'Incremento horario (minutos)',type:'number',min:5,max:60}],
 }
 const singletons: Kind[] = ['business','location','theme','settings','business-settings','schedule-settings']
+const groups: { name: string, items: Kind[] }[] = [
+  {name:'Empresa',items:['business','location','worker']},
+  {name:'Oferta',items:['service','product','theme']},
+  {name:'Operación',items:['hours','commission','settings','business-settings','schedule-settings']},
+]
+const icons = {
+  business:LayoutGrid, location:MapPin, worker:Users, service:Scissors, product:Package,
+  theme:Palette, hours:Clock3, commission:CircleDollarSign, settings:Store,
+  'business-settings':Building2, 'schedule-settings':CalendarClock,
+}
+const directory = {
+  worker:{item:'trabajador', subtitle:'Organiza el equipo de esta sucursal.'},
+  service:{item:'servicio', subtitle:'Administra los precios, las duraciones y la visibilidad de tus servicios.'},
+  product:{item:'producto', subtitle:'Gestiona los productos que ofreces en esta sucursal.'},
+}
+const money = new Intl.NumberFormat('es-PE',{style:'currency',currency:'PEN'})
+function listDetails(kind: Kind, row: Entry, workers: Entry[]) {
+  if (kind === 'worker') return [String(row.data.title ?? '')]
+  if (kind === 'service' || kind === 'product') {
+    const price = typeof row.data.price === 'number' ? money.format(row.data.price) : '—'
+    return kind === 'service' ? [String(row.data.duration ?? '—') + ' min',price] : [price]
+  }
+  const person = workers.find(worker => worker.id === row.data.workerId)
+  return [String(person?.data.name ?? 'Trabajador')]
+}
+function rowName(row: Entry) {
+  if (typeof row.data.name === 'string') return row.data.name
+  if (typeof row.data.start === 'string') return [row.data.start,row.data.end].join(' – ')
+  return typeof row.data.percent === 'number' ? row.data.percent + ' %' : 'Registro'
+}
+
+function Editor({title,busy,onClose,children}: {title: string,busy: boolean,onClose: () => void,children: ReactNode}) {
+  const dialog = useRef<HTMLDialogElement>(null)
+  useEffect(() => {
+    const element = dialog.current
+    const trigger = document.activeElement
+    if (element && !element.open) element.showModal()
+    return () => {
+      element?.close()
+      if (trigger instanceof HTMLElement && trigger.isConnected && !trigger.matches(':disabled')) trigger.focus()
+      else document.getElementById('configuration-title')?.focus()
+    }
+  },[])
+  return <dialog ref={dialog} className="record-editor" aria-labelledby="editor-title" onCancel={event => {
+    event.preventDefault()
+    if (!busy) onClose()
+  }}>
+    <header className="editor-heading">
+      <h2 id="editor-title">{title}</h2>
+      <button type="button" className="icon-button" aria-label="Cerrar formulario" disabled={busy} onClick={onClose}>
+        <X size={20} aria-hidden="true" />
+      </button>
+    </header>
+    <div className="editor-body">{children}</div>
+  </dialog>
+}
+
+function Feedback({notice,busy=false}: {notice?: Notice,busy?: boolean}) {
+  const Icon = notice?.type === 'success' ? CheckCircle2 : CircleAlert
+  return <div className="workspace-feedback" data-feedback={busy ? 'pending' : notice?.type} role="status">
+    {busy ? 'Guardando…' : notice && <><Icon size={17} aria-hidden="true" />{notice.message}</>}
+  </div>
+}
 function readImage(file: File): Promise<string> {
   return new Promise((resolve,reject) => {
     const reader = new FileReader()
@@ -61,13 +127,30 @@ export function Configuration({scope,schedule,request,onBranchCreated}: Props) {
   const [rows,setRows] = useState<Entry[]>()
   const [workers,setWorkers] = useState<Entry[]>([])
   const [editing,setEditing] = useState<Entry>()
+  const [editor,setEditor] = useState<'record' | 'branch'>()
+  const [navigationOpen,setNavigationOpen] = useState(false)
+  const [loadError,setLoadError] = useState(false)
   const [reload,setReload] = useState(0)
   const [busy,setBusy] = useState(false)
-  const [notice,setNotice] = useState('')
+  const [notice,setNotice] = useState<Notice>()
   const endpoint = scope + '/configuration/' + kind
   const singleton = singletons.includes(kind)
   const current = singleton ? rows?.[0] : editing
   const supportsImage = kind === 'product' || kind === 'service' || kind === 'theme'
+  const listing = kind === 'worker' || kind === 'service' || kind === 'product' ? directory[kind] : undefined
+  const detailColumns = kind === 'worker' ? ['Puesto'] : kind === 'service' ? ['Duración','Precio']
+    : kind === 'product' ? ['Precio'] : ['Trabajador']
+  const hasPublication = kind === 'product' || kind === 'service'
+
+  function closeEditor() {
+    setEditor(undefined)
+    setEditing(undefined)
+  }
+  function refreshRows() {
+    setRows(undefined)
+    setLoadError(false)
+    setReload(value => value + 1)
+  }
 
   useEffect(() => {
     let active = true
@@ -80,7 +163,7 @@ export function Configuration({scope,schedule,request,onBranchCreated}: Props) {
           setRows(list)
           setWorkers(employees.filter(entry => entry.active))
         }
-      }).catch(() => { if (active) setNotice('No se pudo cargar la configuración de este local.') })
+      }).catch(() => { if (active) setLoadError(true) })
     return () => { active = false }
   },[endpoint,kind,reload,request,scope])
 
@@ -91,14 +174,14 @@ export function Configuration({scope,schedule,request,onBranchCreated}: Props) {
       field.type === 'checkbox' ? form.has(field.key)
         : field.type === 'number' ? Number(form.get(field.key)) : String(form.get(field.key) ?? '').trim()]))
     setBusy(true)
-    setNotice('')
+    setNotice(undefined)
     try {
       const file = form.get('image')
       if (supportsImage && !form.has('removeImage')) {
         const caption = String(form.get('alt') ?? '').trim()
         if (file instanceof File && file.size) {
           if (file.type !== 'image/png' || file.size > 128 * 1024 || !caption) {
-            setNotice('Usa una imagen PNG de hasta 128 KB y escribe su descripción.'); return
+            setNotice({type:'error',message:'Usa una imagen PNG de hasta 128 KB y escribe su descripción.'}); return
           }
           data.image = await readImage(file)
           data.alt = caption
@@ -109,42 +192,115 @@ export function Configuration({scope,schedule,request,onBranchCreated}: Props) {
       }
       await request(endpoint,{id:current?.id ?? null,revision:current?.revision ?? 0,
         active:form.has('active'), reason:form.get('reason'), data})
-      setEditing(undefined)
-      setReload(value => value + 1)
-      setNotice('Configuración guardada.')
+      closeEditor()
+      refreshRows()
+      setNotice({type:'success',message:'Configuración guardada.'})
     } catch (error) {
       setNotice(error instanceof Error && error.message === '409'
-        ? 'Otro cambio actualizó el registro. Vuelve a cargar antes de guardar.' : 'No se pudo guardar. Revisa los campos y el acceso.')
+        ? {type:'conflict',message:'Otro cambio actualizó el registro. Vuelve a cargar antes de guardar.'}
+        : {type:'error',message:'No se pudo guardar. Revisa los campos y el acceso.'})
     } finally { setBusy(false) }
   }
 
+  function openEditor(row?: Entry) {
+    setNotice(undefined)
+    setEditing(row)
+    setEditor('record')
+  }
+
   return <div className="configuration">
-    <nav aria-label="Configuración empresarial">
-      <h2>Configuración</h2>
-      {(Object.keys(modules) as Kind[]).filter(key => schedule || (key !== 'hours' && key !== 'schedule-settings')).map(key =>
-        <button key={key} type="button" className="section-link" aria-current={key === kind ? 'page' : undefined}
-          disabled={busy} onClick={() => {
-            if (key === kind) return
-            setKind(key); setRows(undefined); setEditing(undefined); setNotice('')
-          }}>{modules[key]}</button>)}
-    </nav>
+    <aside className="configuration-sidebar">
+      <div className="product-identity"><span><Store size={18} aria-hidden="true" /></span>Plataforma de servicios</div>
+      <button type="button" className="mobile-navigation secondary" aria-expanded={navigationOpen}
+        aria-controls="configuration-navigation" onClick={() => setNavigationOpen(!navigationOpen)}>
+        <LayoutGrid size={16} aria-hidden="true" /> Configuración <ChevronDown size={16} aria-hidden="true" />
+      </button>
+      <nav id="configuration-navigation" aria-label="Configuración empresarial" data-expanded={navigationOpen}>
+        {groups.map(group => <div className="navigation-group" key={group.name}>
+          <p>{group.name}</p>
+          {group.items.filter(key => schedule || (key !== 'hours' && key !== 'schedule-settings')).map(key => {
+            const Icon = icons[key]
+            return <button key={key} type="button" className="section-link" aria-current={key === kind ? 'page' : undefined}
+              disabled={busy} onClick={() => {
+                setNavigationOpen(false)
+                if (key === kind) return
+                setKind(key); setRows(undefined); setLoadError(false); setNotice(undefined)
+              }}><Icon size={16} aria-hidden="true" />{modules[key]}</button>
+          })}
+        </div>)}
+      </nav>
+    </aside>
     <div className="config-content">
-      <h2>{modules[kind]}</h2>
-      {kind === 'theme' && current && <div className="theme-preview" data-dark={current.data.dark === true}
-        data-accent={String(current.data.accent ?? 'blue')}>
-        <strong>{String(current.data.name)}</strong><p>{String(current.data.description)}</p>
-      </div>}
-      {(kind === 'service' || kind === 'product' || kind === 'theme') &&
-        <a href={'/catalog/' + scope}>Abrir catálogo del local</a>}
-      <p role="status">{busy ? 'Guardando…' : notice || (!rows ? 'Cargando…' : '')}</p>
-      {rows && !singleton && <div className="config-list">
-        {rows.map(row => <button type="button" className="section-link" key={row.id} disabled={busy}
-          onClick={() => setEditing(row)}>{String(row.data.name ?? row.data.start ?? row.data.percent ?? 'Registro')}
-          {row.active ? '' : ' · Inactivo'}</button>)}
-        {rows.length === 0 && <p>Todavía no hay registros.</p>}
-        {editing && <button type="button" className="secondary" onClick={() => setEditing(undefined)}>Nuevo registro</button>}
-      </div>}
-      {rows && <form key={kind + '/' + (current?.id ?? 'new') + '/' + reload} onSubmit={event => void save(event)}>
+      <div className="config-heading">
+        <div>
+          <h1 id="configuration-title" tabIndex={-1}>{kind === 'business' ? 'Configuración empresarial' : modules[kind]}</h1>
+          {(listing || kind === 'business') && <p>{listing?.subtitle ?? 'Consulta y actualiza el perfil de tu negocio.'}</p>}
+        </div>
+        <div className="page-actions">
+        {(kind === 'service' || kind === 'product' || kind === 'theme') &&
+          <a className="secondary" href={'/catalog/' + scope}>Abrir catálogo del local <ArrowUpRight size={15} aria-hidden="true" /></a>}
+        {kind === 'location' && <button type="button" className="secondary" onClick={() => {
+          setNotice(undefined); setEditor('branch')
+        }}><Plus size={16} aria-hidden="true" /> Registrar sucursal</button>}
+        <button type="button" disabled={!rows} onClick={() => openEditor()}>
+          {!singleton && <Plus size={17} aria-hidden="true" />}
+          {singleton ? 'Editar configuración' : listing ? 'Nuevo ' + listing.item : 'Nuevo registro'}
+        </button>
+        </div>
+      </div>
+      <Feedback notice={!editor ? notice : undefined} />
+      {loadError ? <div className="workspace-empty" role="alert">
+        <p>No se pudo cargar la configuración de este local.</p>
+        <button className="secondary" onClick={refreshRows}>Reintentar</button>
+      </div> : !rows ? <div className="workspace-empty" role="status">Cargando {modules[kind].toLowerCase()}…</div>
+        : !rows.length ? <div className="workspace-empty">
+          <p>{singleton ? 'Esta sección aún no está configurada.' : 'Todavía no hay registros.'}</p>
+          <button className="secondary" onClick={() => openEditor()}>{listing ? 'Añadir ' + listing.item : 'Configurar sección'}</button>
+        </div> : singleton && current ? <>
+          {kind === 'theme' && <div className="theme-preview" data-dark={current.data.dark === true}
+            data-accent={String(current.data.accent ?? 'blue')}>
+            <strong>{String(current.data.name)}</strong><p>{String(current.data.description)}</p>
+          </div>}
+          <dl className="profile-details">
+            {fields[kind].map(field => <div key={field.key}><dt>{field.label}</dt><dd>{
+              typeof current.data[field.key] === 'boolean' ? current.data[field.key] ? 'Sí' : 'No'
+                : String(current.data[field.key] ?? '—')
+            }</dd></div>)}
+          </dl>
+        </> : <div className="table-surface">
+          <table className="records-table" aria-label={modules[kind]}>
+            <thead><tr><th scope="col">{listing ? 'Nombre' : 'Registro'}</th>
+              {detailColumns.map(column => <th scope="col" className="table-detail" key={column}>{column}</th>)}
+              {hasPublication && <th scope="col" className="table-detail">Catálogo</th>}
+              <th scope="col">Estado</th><th scope="col"><span className="sr-only">Acciones</span></th></tr></thead>
+            <tbody>{rows.map(row => {
+              const details = listDetails(kind,row,workers)
+              return <tr key={row.id}><th scope="row"><div className="record-title">
+                {kind === 'worker' && <span className="record-avatar" aria-hidden="true">{
+                  rowName(row).split(/\s+/).slice(0,2).map(part => part[0]).join('').toLocaleUpperCase()
+                }</span>}
+                <div>{rowName(row)}
+                  <span className="mobile-record-detail">{details.join(' · ')}{
+                    hasPublication ? row.active && row.data.visible ? ' · Visible' : ' · Oculto' : ''
+                  }</span>
+                </div>
+              </div></th>
+              {details.map((detail,index) => <td className="table-detail" key={detailColumns[index]}>{detail}</td>)}
+              {hasPublication && <td className="table-detail">{row.active && row.data.visible ? 'Visible' : 'Oculto'}</td>}
+              <td><span className="record-status" data-active={row.active}>{row.active ? 'Activo' : 'Inactivo'}</span></td>
+              <td className="row-action"><button type="button" className="secondary" aria-label={'Editar ' + rowName(row)}
+                onClick={() => openEditor(row)}>Editar</button></td>
+              </tr>
+            })}</tbody>
+          </table>
+        </div>}
+      {editor === 'record' && <Editor title={current ? 'Editar ' + (listing?.item ?? modules[kind].toLowerCase())
+        : listing ? 'Nuevo ' + listing.item : 'Configurar ' + modules[kind].toLowerCase()} busy={busy} onClose={closeEditor}>
+      <Feedback busy={busy} notice={notice} />
+      {notice?.type === 'conflict' && <button className="secondary" onClick={() => {
+        closeEditor(); refreshRows(); setNotice(undefined)
+      }}>Volver a cargar</button>}
+      <form key={kind + '/' + (current?.id ?? 'new') + '/' + reload} onSubmit={event => void save(event)}>
         <fieldset disabled={busy}>
           {fields[kind].map(field => <label key={field.key}>{field.label}
             {field.type === 'checkbox'
@@ -171,12 +327,12 @@ export function Configuration({scope,schedule,request,onBranchCreated}: Props) {
           </>}
           <label><input type="checkbox" name="active" defaultChecked={current?.active ?? true} /> Activo</label>
           <label>Motivo del cambio<input name="reason" maxLength={160} required /></label>
-          <button>Guardar {modules[kind].toLowerCase()}</button>
-          <button type="button" className="secondary" onClick={() => {
-            setRows(undefined); setEditing(undefined); setReload(value => value + 1)
-          }}>Volver a cargar</button>
+          <div className="editor-actions">
+            <button type="button" className="secondary" onClick={closeEditor}>Cancelar</button>
+            <button>Guardar {modules[kind].toLowerCase()}</button>
+          </div>
         </fieldset>
-      </form>}
+      </form>
       {current && <details>
         <summary>Revertir la última revisión</summary>
         <form onSubmit={event => {
@@ -184,30 +340,34 @@ export function Configuration({scope,schedule,request,onBranchCreated}: Props) {
           const reason = new FormData(event.currentTarget).get('reason')
           setBusy(true)
           void request(endpoint + '/restore',{id:current.id,revision:current.revision,reason}).then(() => {
-            setEditing(undefined); setReload(value => value + 1); setNotice('Reversión registrada.')
-          }).catch(() => setNotice('No se pudo revertir. Comprueba la revisión y el permiso.'))
+            closeEditor(); refreshRows(); setNotice({type:'success',message:'Reversión registrada.'})
+          }).catch(() => setNotice({type:'error',message:'No se pudo revertir. Comprueba la revisión y el permiso.'}))
             .finally(() => setBusy(false))
         }}>
           <label>Motivo de reversión<input name="reason" maxLength={160} required /></label>
           <button className="secondary" disabled={busy}>Revertir cambio</button>
         </form>
       </details>}
-      {kind === 'location' && <details>
-        <summary>Registrar otra sucursal</summary>
+      </Editor>}
+      {editor === 'branch' && <Editor title="Registrar sucursal" busy={busy} onClose={closeEditor}>
+        <Feedback busy={busy} notice={notice} />
         <form onSubmit={event => {
           event.preventDefault()
-          const form = event.currentTarget
-          const inputs = Object.fromEntries(new FormData(form))
+          const inputs = Object.fromEntries(new FormData(event.currentTarget))
+          setNotice(undefined)
           setBusy(true)
           void request(scope + '/branches',inputs).then(() => {
-            form.reset(); setNotice('Sucursal registrada. Ya puedes seleccionarla.'); onBranchCreated()
-          }).catch(() => setNotice('No se pudo registrar la sucursal.')).finally(() => setBusy(false))
+            closeEditor(); setNotice({type:'success',message:'Sucursal registrada. Ya puedes seleccionarla.'}); onBranchCreated()
+          }).catch(() => setNotice({type:'error',message:'No se pudo registrar la sucursal.'})).finally(() => setBusy(false))
         }}>
           <label>Nombre de la sucursal<input name="name" maxLength={100} required /></label>
           <label>Motivo del alta<input name="reason" maxLength={160} required /></label>
-          <button disabled={busy}>Registrar sucursal</button>
+          <div className="editor-actions">
+            <button type="button" className="secondary" disabled={busy} onClick={closeEditor}>Cancelar</button>
+            <button disabled={busy}>Registrar sucursal</button>
+          </div>
         </form>
-      </details>}
+      </Editor>}
     </div>
   </div>
 }

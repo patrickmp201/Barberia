@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client'
 import { probe, type State } from './health'
 import { Security } from './Security'
 import { Catalog } from './Catalog'
+import '@fontsource-variable/inter'
 import './styles.css'
 
 const label: Record<State, string> = {
@@ -29,7 +30,6 @@ function App() {
 
   const busy = db === 'checking'
   if (location.protocol === 'https:') return <main className="workspace">
-    <header>Plataforma de servicios</header>
     <Security />
   </main>
   return <main>

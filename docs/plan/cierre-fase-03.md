@@ -8,6 +8,7 @@ Autorizada el 2026-12-22 por el propietario conforme a la arquitectura 1.3. Rama
 - Trabajadores sin cuenta obligatoria, servicios con precio decimal y duración, horarios y descansos por trabajador, y comisiones porcentuales. La configuración de horarios valida el incremento del local. La bitácora conserva las revisiones de precios y comisiones.
 - Catálogo local con servicios y productos, precio, visibilidad e imagen PNG de hasta 128 KB y 1200 × 1200 píxeles, con texto alternativo. El portal usa una proyección explícita y ofrece tema claro u oscuro, color de marca, logotipo, título y descripción propios del local. El ajuste local de precios puede sustituir el valor del negocio.
 - Panel SPA con selección de negocio y local, formularios de edición, estado de carga y respuesta a errores. Las operaciones de configuración exigen propietario, permiso y capacidad vigente. La reversión exige permiso específico, revisión vigente y motivo.
+- El acceso usa una vista compacta. Tras iniciar sesión, se abre la primera sucursal autorizada. El [sistema de diseño](../producto/design-system.md#panel-de-configuración-empresarial) define la barra superior, la navegación, las tablas y la edición bajo demanda en un diálogo lateral.
 - Administración de plataforma separada, con autenticador TOTP, asignación explícita a negocio y sucursal, activación y desactivación con revisión y motivo, derechos provisionales con vigencia y control binario de capacidades. Las exclusiones y apagados bloquean dependientes. Las reversiones generan otra revisión auditada y rechazan una segunda aplicación de la revisión original.
 
 ## Demostración local
@@ -38,6 +39,8 @@ Readiness exige las versiones 21 y 30. La migración es transaccional y se ejecu
 Los contratos están bajo `/api/security/registration`, `/api/security/{tenant}/{branch}/branches`, `/api/security/{tenant}/{branch}/configuration/{kind}` y `/api/security/platform`. Las mutaciones emplean la cookie, HTTPS y un token X-CSRF vigente. `POST /account/login` devuelve 202 para el segundo factor y `POST /account/verify` confirma el autenticador. La ruta pública `GET /api/catalog/{tenant}/{branch}` devuelve el catálogo visible del local, sujeto a cobertura y apagados.
 
 ## Verificación y límites
+
+La revisión visual del panel se realizó en Edge a 1440 × 960 y 390 × 844 con respuestas ficticias de la API. Se comprobaron las vistas de negocio, trabajadores, servicios y productos, la apertura y el cierre del diálogo con Escape, la devolución del foco y el envío de un alta con su token CSRF. También pasaron ESLint, cuatro pruebas Vitest y la compilación del frontend. Esta revisión cambia la presentación y conserva los contratos del backend.
 
 La compilación Release terminó sin errores ni advertencias. Pasaron 14 pruebas xUnit, 4 pruebas Vitest, ESLint, TypeScript y Vite. Se validaron la configuración de Compose, el Caddyfile y el workflow con `actionlint`.
 
