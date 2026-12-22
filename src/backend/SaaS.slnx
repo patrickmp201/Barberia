@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="SaaS.Api/SaaS.Api.csproj" />
+  <Project Path="../../tests/Integration/SaaS.Api.Tests.csproj" />
+</Solution>

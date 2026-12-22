@@ -2,7 +2,7 @@
 
 ## Fase 0 · Arquitectura y aprobación
 
-Única fase actual. Documentación previa a implementación. Falta autorización expresa del propietario. Al cerrar cada fase registrar fecha, versión, historias, pruebas, evidencia, incidencias y decisión de avance en este archivo. Ninguna prueba está ejecutada.
+Cerrada el 2026-12-21 por [aprobación técnica del propietario](../adr/README.md) sobre la versión 1.3 y el alcance P0. La autorización de ejecución se limita a la Fase 1. Condiciones comerciales, precios, comisiones, retención y estimaciones pendientes de validación. Registrar al cierre de cada fase versión, historias, evidencias, riesgos y decisión de avance.
 
 Propuesta 1.3 para un desarrollador full stack dedicado, fases consecutivas con pruebas y documentación incluidas. Contar desde la autorización. Las semanas son rangos de planificación sin velocidad medida. Excluyen esperas de aprobación, certificaciones e integraciones reales.
 
@@ -15,18 +15,24 @@ Propuesta 1.3 para un desarrollador full stack dedicado, fases consecutivas con 
 
 Secuencia del [backlog](backlog.md) por fase. 1 TEC, 2 AUT y FUN-01, 3 NEG, INV-01, SAA-10, FUN-02 y FUN-07, 4 AGE y publicación del portal, 5 COL, 6 CRM, POS, INV-02 a INV-05 y CAJ, 7 REP y FUN-03. Completar solo P0 hasta aquí. En 8 abordar pendientes operativos P1, FUN-04 y EXT-01. En 9 abordar SAA y FUN comerciales P1. Reservar P2 y P3 para 10.
 
-- [ ] Revisar los 15 ADR, la matriz, alcance, presupuesto y calendario con el propietario. Registrar decisiones expresas antes de iniciar.
+- [x] Aprobación técnica de los 15 ADR y del MVP registrada. No se aprueban gastos ni calendario.
 
-## Fase 1 · Infraestructura técnica
+## Fase 1 · Infraestructura técnica · Cierre técnico local
 
 Estimación en semanas — 1–2
 
-- [ ] Levantar el entorno completo con Docker Compose
-- [ ] Comunicar React con API
-- [ ] Conservar datos al reiniciar contenedores
-- [ ] Comprobar salud de la API
-- [ ] Ejecutar pruebas automáticamente
-- [ ] Reproducir entorno desde la documentación
+- [x] Levantar el entorno completo con Docker Compose
+- [x] Comunicar React con API
+- [x] Conservar datos al reiniciar contenedores
+- [x] Comprobar salud de la API
+- [x] Ejecutar pruebas automatizadas localmente. El flujo remoto está configurado sin ejecución en GitHub
+- [x] Reproducir entorno desde la documentación
+
+### Evidencias del 2026-12-21 · Arquitectura 1.3
+
+La [auditoría de cierre](cierre-fase-01.md) acredita los seis criterios de TEC-01 a TEC-09. Se reprodujeron la compilación, las pruebas y el recorrido Compose desde un checkout limpio. PostgreSQL conservó el dato tras recrear el contenedor. Ver [instrucciones](../../README.md) y [pruebas](../operacion/calidad.md).
+
+GitHub Actions se validó localmente. No se publicó ni se inició la Fase 2, que requiere autorización expresa.
 
 ## Fase 2 · Seguridad y multi-tenant
 

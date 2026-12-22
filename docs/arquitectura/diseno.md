@@ -1,4 +1,4 @@
-# Diseño técnico propuesto
+# Diseño técnico aprobado · 1.3
 
 Un monolito modular reduce costes de despliegue y coordinación. Un frontend, una API y PostgreSQL compartido. Propietarios, trabajadores, clientes y administración SaaS acceden a áreas distintas.
 
@@ -17,7 +17,7 @@ flowchart LR
   P --> D
 ~~~
 
-## Tecnologías candidatas
+## Tecnologías por fase
 
 | Área | Selección |
 |---|---|
@@ -30,7 +30,7 @@ flowchart LR
 | Calidad | xUnit, Testcontainers, Vitest, Playwright |
 | Entrega | GitHub, Actions, Docker Compose, Caddy |
 
-Fijar versiones concretas tras aprobar y comprobar compatibilidad.
+Fase 1 utiliza React, TypeScript, Vite, ASP.NET Core 10, EF Core, Npgsql y PostgreSQL 18. Las versiones de paquetes están en los archivos de bloqueo. La página de estado consume las [rutas de salud y OpenAPI](../../README.md). Se utilizan logs JSON integrados para trazabilidad técnica. Los módulos de negocio y controles de Fase 2 en adelante siguen planificados.
 
 ## Límites funcionales
 

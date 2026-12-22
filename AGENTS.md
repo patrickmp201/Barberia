@@ -4,7 +4,11 @@ Aplican a todo el repositorio. Leer [la propuesta](docs/README.md), los ADR rele
 
 ## Estado y autoridad
 
-Fase 0. Solo se autoriza documentación Markdown. Esperar aprobación explícita del propietario antes de implementar, instalar herramientas, inicializar Git, crear infraestructura o publicar. Actualizar esta sección y el índice al cambiar de fase. Ningún ADR propuesto implica aprobación. Registrar el alcance de cada aprobación, fecha y responsable sin presumir consentimiento para otras decisiones.
+Fase 1 · Infraestructura técnica. El 2026-12-21 el propietario aprobó la arquitectura 1.3, ADR-001 a ADR-015 y el alcance P0. Autorizó exclusivamente TEC-01 a TEC-09, con monorepositorio, API, frontend, PostgreSQL, Compose, pruebas y CI localmente configurada. Detenerse antes de la Fase 2 hasta autorización expresa. Sin publicación, contratación, datos reales ni reinicios automáticos. Objetivo S/ 0. Mantener configurables y pendientes de validación las condiciones comerciales, precios, comisiones, retención y estimaciones. Registrar futuras aprobaciones con alcance, fecha y responsable en el [registro](docs/adr/README.md).
+
+### Autonomía de la Fase 1
+
+El 2026-12-21 el propietario autorizó la ejecución autónoma de las tareas de esta fase. Crear y modificar archivos, instalar dependencias del proyecto, ejecutar comandos, compilar, probar y levantar contenedores locales sin solicitar confirmación rutinaria. Pedir autorización previa para cambios administrativos en Windows, operaciones destructivas, gastos, despliegues externos o modificaciones significativas de arquitectura. Esta autorización no amplía el alcance a la Fase 2 ni permite reiniciar el equipo automáticamente.
 
 ## Procedimiento de trabajo
 
@@ -15,7 +19,7 @@ Fase 0. Solo se autoriza documentación Markdown. Esperar aprobación explícita
 5. Probar los recorridos afectados. Informar archivos, decisiones, pruebas ejecutadas, resultados y limitaciones. Nunca declarar verificaciones no realizadas. Si cambia un contrato, comprobar consumidores y documentar compatibilidad y migración.
 6. Antes de integrar exigir compilación, análisis estático, pruebas pertinentes y revisión de seguridad. Para documentación pura comprobar enlaces, identificadores y coherencia. Documentar comandos reproducibles cuando existan los proyectos.
 
-## Estándares propuestos para las fases aprobadas
+## Estándares para las fases aprobadas
 
 - Nombres técnicos en inglés, interfaz y documentación en español. UTF-8, formato consistente con EditorConfig. Comentarios para explicar decisiones difíciles. Evitar duplicación de reglas y abstracciones especulativas.
 - C# con nulabilidad habilitada, PascalCase en tipos y miembros públicos, camelCase en parámetros y locales. E/S asíncrona con CancellationToken. Validar en servidor, manejar errores centralmente y evitar detalles internos en respuestas. Contratos REST documentados con OpenAPI.
@@ -34,7 +38,7 @@ Fase 0. Solo se autoriza documentación Markdown. Esperar aprobación explícita
 
 ## Reglas obligatorias de trabajo para el [ADR-015](docs/adr/ADR-015.md)
 
-Aplicar estas restricciones al diseño y a cualquier implementación futura autorizada. La propuesta 1.3 y los ADR siguen pendientes. No contratar infraestructura ni servicios de pago sin aprobación expresa.
+Aplicar estas restricciones al diseño y a cualquier implementación futura autorizada. La aprobación técnica no autoriza anticipar funcionalidades. No contratar infraestructura ni servicios de pago sin aprobación expresa.
 
 - Mantener un único producto y catálogo de claves estables. Prohibir bifurcaciones por cliente. Separar derechos contratados, flags técnicos, permisos del actor y ajustes del módulo. Las plantillas y los flags nunca conceden derechos.
 - Resolver en servidor ámbito, vigencia, exclusiones, cobertura, dependencias transitivas y autorización por recurso. Denegar ante ausencia o error. Validar los mismos límites en API, portal, SignalR, exportaciones, procesos y reintentos. En frontend renovar las acciones al cambiar de contexto.

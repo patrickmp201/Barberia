@@ -1,6 +1,6 @@
 # Backlog priorizado
 
-Todos los elementos están pendientes. P0 cubre el MVP, P1 el piloto y comercialización, P2 el crecimiento y P3 la expansión tributaria. Marcar completados con referencia a evidencia en [fases](fases.md). Los prefijos conservan la numeración original. CRM y POS corresponden a la épica 6, CAJ y REP a la 7.
+Solo TEC está autorizado. Las marcas reflejan trabajo local verificado según las [evidencias de fase](fases.md). P0 cubre el MVP, P1 el piloto y comercialización, P2 el crecimiento y P3 la expansión tributaria. Marcar completados con referencia a evidencia en [fases](fases.md). Los prefijos conservan la numeración original. CRM y POS corresponden a la épica 6, CAJ y REP a la 7.
 
 | Prioridad | Historias | Entrega propuesta |
 |---|---:|---|
@@ -13,15 +13,15 @@ INV-01 pertenece al catálogo de productos de la fase 3 y precede a la publicaci
 
 ## Fundamentos
 
-- [ ] TEC-01 · P0 · Preparar repositorio y herramientas
-- [ ] TEC-02 · P0 · Configurar solución ASP.NET Core
-- [ ] TEC-03 · P0 · Configurar React y TypeScript
-- [ ] TEC-04 · P0 · Configurar PostgreSQL
-- [ ] TEC-05 · P0 · Configurar Docker Compose
-- [ ] TEC-06 · P0 · Configurar GitHub Actions
-- [ ] TEC-07 · P0 · Manejo global de errores
-- [ ] TEC-08 · P0 · Logging y auditoría base
-- [ ] TEC-09 · P0 · Pruebas automatizadas
+- [x] TEC-01 · P0 · Preparar repositorio y herramientas
+- [x] TEC-02 · P0 · Configurar solución ASP.NET Core
+- [x] TEC-03 · P0 · Configurar React y TypeScript
+- [x] TEC-04 · P0 · Configurar PostgreSQL
+- [x] TEC-05 · P0 · Configurar Docker Compose · Arranque y persistencia tras recreación verificados
+- [x] TEC-06 · P0 · Configurar GitHub Actions · Flujo local, sin ejecución remota
+- [x] TEC-07 · P0 · Manejo global de errores
+- [x] TEC-08 · P0 · Logging y auditoría base · Trazas HTTP con identificador, ruta y estado. Auditoría de negocio diferida
+- [x] TEC-09 · P0 · Pruebas automatizadas
 
 ## Identidad y aislamiento
 

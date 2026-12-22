@@ -1,6 +1,6 @@
 # Organización prevista del repositorio
 
-Nombre técnico provisional service-business-saas. Monorepositorio privado en GitHub. Este árbol describe la estructura futura. Crear módulos cuando tengan casos de uso.
+Nombre técnico provisional service-business-saas. Monorepositorio privado en GitHub. En Fase 1 existen src/backend/SaaS.slnx, SaaS.Api, src/frontend, tests/Integration, infrastructure/database, scripts, compose.yaml y el flujo ci.yml. Se usa el formato de solución XML de .NET 10. El árbol siguiente describe la estructura objetivo. Crear módulos cuando tengan casos de uso.
 
 ~~~text
 service-business-saas/
@@ -11,7 +11,7 @@ service-business-saas/
 │   └── pull_request_template.md
 ├── src/
 │   ├── backend/
-│   │   ├── SaaS.sln
+│   │   ├── SaaS.slnx
 │   │   ├── SaaS.Api/{Configuration,Middleware,Program.cs}
 │   │   ├── BuildingBlocks/{Domain,Application,Persistence,MultiTenancy,Security}
 │   │   └── Modules/

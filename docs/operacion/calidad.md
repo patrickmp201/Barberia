@@ -2,6 +2,22 @@
 
 xUnit para reglas, cálculos y arquitectura. Testcontainers con PostgreSQL real para persistencia, transacciones, API, RLS y concurrencia. Vitest para frontend. Playwright para recorridos completos. Incorporar pruebas de seguridad, rendimiento bajo carga y recuperación. Registrar entorno, datos ficticios, resultados y desviaciones en cada fase.
 
+## Evidencias locales de Fase 1 · 2026-12-21
+
+Windows 10 x64, compilación 19045. Git 2.56.1 y WinGet 1.30.320 disponibles. Sin dotnet, Node, npm, Docker ni psql en PATH inicialmente. Herramientas en .tools fuera de Git. SDK .NET 10.0.405, Node 24.24.0, npm 11.21.3, PostgreSQL 18.7 y Compose independiente 5.8.1. Ejecutar desde la raíz según el [README](../../README.md).
+
+| Verificación | Evidencia |
+|---|---|
+| Restauración | NuGet en modo bloqueado y npm ci correctos. Auditorías NuGet con transitivas y npm sin vulnerabilidades reportadas en la consulta |
+| API | Compilación Release sin advertencias ni errores. xUnit 2/2 verificó disponibilidad del proceso, OpenAPI, error de conexión 503, cabecera de correlación y ausencia de caché |
+| Frontend | ESLint, TypeScript estricto, Vite y 4/4 pruebas Vitest correctas |
+| PostgreSQL | Clúster efímero local con autenticación SCRAM. Rol sin superusuario, BYPASSRLS ni creación de bases o roles. Dato 42 conservado tras reinicio. Servidor detenido al terminar |
+| Navegador | Edge sin interfaz a 360 px, Vite y compilación estática con Caddy 2.11.9 hacia API real, estado disponible, fallo 503 simulado y recuperación tras reintento |
+| Compose | Perfil mail validado estáticamente. Pila principal y Edge correctos. PostgreSQL conservó 42 al cambiar de contenedor sobre pgdata |
+| CI | actionlint correcto. Restauración con auditoría NuGet directa y transitiva, advertencias como errores. Ejecución remota pendiente |
+
+El entorno aislado impidió la conexión del ejecutor inicial de xUnit. La repetición fuera de ese aislamiento pasó. La comprobación de rol técnico no cubre RLS ni autenticación empresarial. Los siguientes escenarios se reservan para sus fases autorizadas.
+
 ## Escenarios obligatorios
 
 | Estímulo | Resultado esperado |

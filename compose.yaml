@@ -1,0 +1,35 @@
+services:
+  postgres:
+    image: postgres:18
+    environment:
+      POSTGRES_DB: saas
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Generar .env local}
+      APP_DB_PASSWORD: ${APP_DB_PASSWORD:?Generar .env local}
+    volumes:
+      - pgdata:/var/lib/postgresql
+      - ./infrastructure/database/init.sql:/docker-entrypoint-initdb.d/10-role.sql:ro
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres", "-d", "saas"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+  api:
+    build: ./src/backend/SaaS.Api
+    environment:
+      ConnectionStrings__Database: "Host=postgres;Database=saas;Username=saas_app;Password=${APP_DB_PASSWORD:?Generar .env local};Timeout=3"
+    depends_on:
+      postgres:
+        condition: service_healthy
+  web:
+    build: ./src/frontend
+    ports:
+      - "127.0.0.1:8080:8080"
+    depends_on:
+      - api
+  mailpit:
+    image: axllent/mailpit:latest
+    profiles: ["mail"]
+    ports:
+      - "127.0.0.1:8025:8025"
+volumes:
+  pgdata:

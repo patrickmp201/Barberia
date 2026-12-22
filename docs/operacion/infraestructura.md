@@ -1,5 +1,13 @@
 # Entornos, entrega y recuperación
 
+## Estado de Fase 1
+
+Ver [ejecución y pruebas](../../README.md). El servicio web integra Caddy y los archivos de React. La API y PostgreSQL no publican puertos en Compose. PostgreSQL 18 conserva el clúster en un volumen sobre /var/lib/postgresql y crea el rol limitado saas_app en el primer arranque. Mailpit es opcional. El HTTP local está limitado a loopback sin datos privados. Antes de exponer un entorno se requiere HTTPS y aprobación separada. El flujo CI configurado solo verifica, sin publicación automática.
+
+### Validación en Windows
+
+El 2026-12-21, tras el reinicio manual, se verificaron WSL 2 con docker-desktop, Docker Desktop 4.103.0, Engine 29.10.2 para Linux y Compose 5.8.1. Ver [prueba de persistencia](../plan/cierre-fase-01.md).
+
 ## Desarrollo, pruebas, demo y producción
 
 Docker Compose local con web (React), api (ASP.NET Core), postgres persistente, proxy (Caddy para enrutamiento y HTTPS) y mailpit solo para correo de desarrollo. Caddy sirve web y API bajo un origen. La API accede a PostgreSQL y almacenamiento local. Separar credenciales, bases y configuración de producción. Test cubre pruebas automáticas. Demo usa exclusivamente datos ficticios.
@@ -44,4 +52,4 @@ Tras restaurar, mantener suspendidas escrituras comerciales, envíos y tareas af
 | Copias externas | Obligatorias |
 | Ensayo de restauración | Mensual |
 
-Dimensionar respaldos automatizados y mecanismos de recuperación para esos objetivos. Medir pérdida y tiempo durante restauraciones de prueba antes de ofrecer garantías. No se dispone aún de infraestructura ni resultados verificados.
+Dimensionar respaldos automatizados y mecanismos de recuperación para esos objetivos. Medir pérdida y tiempo durante restauraciones de prueba antes de ofrecer garantías. La prueba de reinicio local no valida recuperación de producción ni objetivos de respaldo.
